@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İngilizce Cümle Yapısı Rehberi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            border: 1px solid #e5e7eb;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .main-clause {
+            color: #1d4ed8; /* blue-700 */
+            font-weight: 600;
+        }
+        .sub-clause {
+            color: #be123c; /* rose-700 */
+            font-style: italic;
+        }
+        .highlight {
+            background-color: #fef9c3; /* yellow-100 */
+            padding: 0.1rem 0.3rem;
+            border-radius: 0.25rem;
+            border: 1px solid #fde047; /* yellow-300 */
+        }
+        h2 {
+            scroll-margin-top: 2rem;
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-radius: 50%;
+            border-top: 4px solid #3498db;
+            width: 24px;
+            height: 24px;
+            animation: spin 2s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+
+        <!-- Başlık -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-900">İngilizce Cümle Yapısı Rehberi</h1>
+            <p class="mt-4 text-lg text-gray-600">Ana Cümle, Yan Cümle ve Cümlecik Türlerini Anlama Kılavuzu</p>
+        </header>
+
+        <!-- BÖLÜM 1: TEMEL KAVRAMLAR -->
+        <section id="temel-kavramlar" class="mb-12">
+            <h2 class="text-3xl font-bold mb-6 border-l-4 border-gray-500 pl-4">Bölüm 1: Temel Kavramlar: Cümle ve Cümlecik</h2>
+            <div class="card">
+                <h3 class="font-semibold text-xl mb-2">Sentence (Cümle) Nedir?</h3>
+                <p class="text-gray-700">Bir **cümle**, kendi başına tam bir anlam ifade eden, bir özne (subject) ve bir fiil (verb) içeren en temel yapıdır. Nokta ile biter.</p>
+                <p class="mt-4 p-3 bg-gray-100 rounded-md">Örnek: <strong class="main-clause">The dog barks.</strong> (Köpek havlar.)</p>
+            </div>
+            <div class="card">
+                <h3 class="font-semibold text-xl mb-2">Clause (Cümlecik) Nedir?</h3>
+                <p class="text-gray-700">Bir **cümlecik** de kendi içinde bir özne ve fiil barındırır, ancak her zaman tek başına tam bir cümle oluşturmayabilir. Cümlecikler, daha büyük bir cümlenin parçalarıdır.</p>
+                 <p class="mt-4 p-3 bg-gray-100 rounded-md">Örnek: <em class="sub-clause">...because the dog is hungry.</em> (...çünkü köpek aç.) - Bu tek başına bir cümle değildir.</p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 2: ANA CÜMLE -->
+        <section id="ana-cumle" class="mb-12">
+            <h2 class="text-3xl font-bold mb-6 border-l-4 border-blue-500 pl-4">Bölüm 2: Ana Cümle (Main / Independent Clause)</h2>
+            <div class="card">
+                <p class="mb-4 text-gray-700">Ana cümlecik, bir cümlenin temel direğidir. Kendi başına ayakta durabilir ve tam bir anlam ifade eder. Her tam cümlenin içinde en az bir tane ana cümlecik bulunur.</p>
+                <h4 class="font-semibold text-lg mb-2">Örnekler:</h4>
+                <ul class="list-disc list-inside space-y-2 text-gray-800">
+                    <li><strong class="main-clause">She read a book.</strong> (O bir kitap okudu.)</li>
+                    <li><strong class="main-clause">The weather was beautiful.</strong> (Hava güzeldi.)</li>
+                    <li><strong class="main-clause">We will go to the cinema.</strong> (Sinemaya gideceğiz.)</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 3: YAN CÜMLE -->
+        <section id="yan-cumle" class="mb-12">
+            <h2 class="text-3xl font-bold mb-6 border-l-4 border-rose-500 pl-4">Bölüm 3: Yan Cümle (Subordinate / Dependent Clause)</h2>
+            <div class="card">
+                <p class="mb-4 text-gray-700">Yan cümlecik, tek başına tam bir anlam ifade etmez. Anlamını tamamlamak için mutlaka bir ana cümleye bağlanması gerekir. Genellikle `because`, `when`, `if`, `which`, `that` gibi bağlaçlarla başlarlar.</p>
+                <h4 class="font-semibold text-lg mb-2">Örnekler (Tek Başına Anlamsız):</h4>
+                <ul class="list-disc list-inside space-y-2 text-gray-800">
+                    <li><em class="sub-clause">...although it was raining.</em> (...yağmur yağıyor olmasına rağmen.)</li>
+                    <li><em class="sub-clause">...who lives next door.</em> (...yan kapıda yaşayan.)</li>
+                    <li><em class="sub-clause">...after the class ended.</em> (...ders bittikten sonra.)</li>
+                </ul>
+                 <p class="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-md">
+                    <strong>Birleştirilmiş Hali:</strong> <strong class="main-clause">We went for a walk</strong> <em class="sub-clause">although it was raining.</em><br>
+                    (Yağmur yağıyor olmasına rağmen yürüyüşe çıktık.)
+                </p>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 4: YAN CÜMLE TÜRLERİ -->
+        <section id="yan-cumle-turleri" class="mb-12">
+            <h2 class="text-3xl font-bold mb-6 border-l-4 border-green-500 pl-4">Bölüm 4: Yan Cümle Türleri</h2>
+            <p class="mb-6 text-gray-700">Yan cümleler, ana cümle içinde farklı görevler üstlenirler. Bu görevlere göre üçe ayrılırlar:</p>
+            
+            <div class="card">
+                <h3 class="font-semibold text-xl mb-2">4.1. Adjective Clause (Sıfat Cümleciği)</h3>
+                <p class="mb-4 text-gray-700">Bir ismi veya zamiri niteler. "Hangi?" sorusuna cevap verir. Genellikle `who`, `which`, `that`, `whose`, `where` ile başlar.</p>
+                <p class="p-3 bg-gray-100 rounded-md">Örnek: The man <em class="sub-clause">who called you</em> is my teacher.<br>(Seni arayan adam benim öğretmenim.)</p>
+            </div>
+
+            <div class="card">
+                <h3 class="font-semibold text-xl mb-2">4.2. Adverb Clause (Zarf Cümleciği)</h3>
+                <p class="mb-4 text-gray-700">Bir fiili, sıfatı veya başka bir zarfı niteler. "Ne zaman?", "Neden?", "Nasıl?", "Hangi şartla?" gibi sorulara cevap verir. Genellikle `when`, `because`, `if`, `although`, `since` gibi bağlaçlarla başlar.</p>
+                <p class="p-3 bg-gray-100 rounded-md">Örnek: She didn't go to school <em class="sub-clause">because she was ill.</em><br>(Hastaydı çünkü okula gitmedi.)</p>
+            </div>
+
+            <div class="card">
+                <h3 class="font-semibold text-xl mb-2">4.3. Noun Clause (İsim Cümleciği)</h3>
+                <p class="mb-4 text-gray-700">Cümle içinde tek bir isim gibi davranır. Cümlenin öznesi, nesnesi veya tümleci olabilir. Genellikle `that`, `what`, `whether`, `if`, `why` gibi kelimelerle başlar.</p>
+                <p class="p-3 bg-gray-100 rounded-md">Örnek: I know <em class="sub-clause">that he is honest.</em><br>(Onun dürüst olduğunu biliyorum.)</p>
+            </div>
+        </section>
+
+        <!-- GÜNCELLENMİŞ BÖLÜM: BİLGİNİ TEST ET -->
+        <section id="quiz-section" class="mb-12">
+            <h2 class="text-3xl font-bold mb-6 border-l-4 border-yellow-500 pl-4">Bölüm 5: Bilgini Test Et</h2>
+            <div class="card">
+                <p class="text-center text-gray-700 mb-4">Aşağıdaki cümlede vurgulanan yan cümlenin türü nedir? Doğru cevabı seçin.</p>
+                <button id="newExampleBtn" class="w-full bg-yellow-500 text-white font-semibold py-2 px-4 rounded-md hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500 flex items-center justify-center mb-4">
+                    Yeni Örnek Getir
+                </button>
+                <div id="quizLoader" class="hidden mx-auto loader"></div>
+                <div id="quiz-area" class="hidden">
+                    <p id="quizSentence" class="text-xl text-center p-4 bg-gray-100 rounded-md mb-4"></p>
+                    <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Butonlar JavaScript ile oluşturulacak -->
+                    </div>
+                </div>
+                <div id="quizFeedback" class="mt-4"></div>
+            </div>
+        </section>
+
+        <!-- BÖLÜM 6: YAPAY ZEKA İLE CÜMLE ANALİZİ -->
+        <section id="ai-analyzer">
+            <h2 class="text-3xl font-bold mb-6 border-l-4 border-indigo-500 pl-4">✨ Bölüm 6: Yapay Zeka ile Cümle Analizi</h2>
+            <div class="card">
+                <p class="text-center text-gray-700 mb-4">Aşağıdaki kutuya bir İngilizce cümle yazın ve Gemini'nin bu cümleyi ana ve yan cümleciklerine nasıl ayırdığını, türlerini nasıl belirlediğini anında görün.</p>
+                <textarea id="sentenceInput" class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" rows="3" placeholder="Örn: The student who studies hard will pass the exam if he is not too nervous."></textarea>
+                <button id="analyzeBtn" class="mt-4 w-full bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 flex items-center justify-center">
+                    Cümleyi Analiz Et
+                </button>
+                <div id="aiLoader" class="hidden mx-auto mt-4 loader"></div>
+                <div id="analysisResult" class="mt-6"></div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // --- QUIZ BÖLÜMÜ SCRIPT ---
+        const newExampleBtn = document.getElementById('newExampleBtn');
+        const quizLoader = document.getElementById('quizLoader');
+        const quizArea = document.getElementById('quiz-area');
+        const quizSentence = document.getElementById('quizSentence');
+        const quizOptions = document.getElementById('quizOptions');
+        const quizFeedback = document.getElementById('quizFeedback');
+        let quizData = {};
+
+        newExampleBtn.addEventListener('click', generateQuizSentence);
+
+        async function generateQuizSentence() {
+            quizLoader.classList.remove('hidden');
+            quizArea.classList.add('hidden');
+            quizFeedback.innerHTML = '';
+            newExampleBtn.disabled = true;
+
+            const prompt = `Create a complex English sentence with one clear subordinate clause. Your response must be a single, valid JSON object with these keys: "full_sentence", "highlighted_clause", "correct_answer" (must be one of "Adjective Clause", "Adverb Clause", or "Noun Clause"), and "explanation_tr" (a brief explanation in Turkish).`;
+            const generationConfig = {
+                responseMimeType: "application/json",
+                responseSchema: {
+                    type: "OBJECT",
+                    properties: {
+                        "full_sentence": { "type": "STRING" },
+                        "highlighted_clause": { "type": "STRING" },
+                        "correct_answer": { "type": "STRING" },
+                        "explanation_tr": { "type": "STRING" }
+                    },
+                    required: ["full_sentence", "highlighted_clause", "correct_answer", "explanation_tr"]
+                }
+            };
+
+            try {
+                quizData = await callGemini(prompt, generationConfig);
+                const highlightedSentence = quizData.full_sentence.replace(quizData.highlighted_clause, `<span class="highlight">${quizData.highlighted_clause}</span>`);
+                quizSentence.innerHTML = highlightedSentence;
+                
+                quizOptions.innerHTML = '';
+                const options = ["Adjective Clause", "Adverb Clause", "Noun Clause"];
+                options.forEach(opt => {
+                    const button = document.createElement('button');
+                    button.textContent = opt.replace(" Clause", " Cümleciği");
+                    button.className = 'p-3 bg-gray-100 text-gray-800 font-semibold rounded-md hover:bg-gray-200';
+                    button.dataset.answer = opt;
+                    button.addEventListener('click', checkQuizAnswer);
+                    quizOptions.appendChild(button);
+                });
+
+                quizArea.classList.remove('hidden');
+            } catch (error) {
+                quizSentence.textContent = "Örnek oluşturulamadı, lütfen tekrar deneyin.";
+                quizArea.classList.remove('hidden');
+            } finally {
+                quizLoader.classList.add('hidden');
+                newExampleBtn.disabled = false;
+            }
+        }
+
+        function checkQuizAnswer(event) {
+            const userAnswer = event.target.dataset.answer;
+            const buttons = quizOptions.querySelectorAll('button');
+            buttons.forEach(btn => btn.disabled = true);
+
+            if (userAnswer === quizData.correct_answer) {
+                event.target.classList.remove('bg-gray-100', 'hover:bg-gray-200');
+                event.target.classList.add('bg-green-200', 'border', 'border-green-500');
+                quizFeedback.innerHTML = `<div class="p-3 bg-green-100 text-green-800 rounded-md text-center">🎉 Doğru! ${quizData.explanation_tr}</div>`;
+            } else {
+                event.target.classList.remove('bg-gray-100', 'hover:bg-gray-200');
+                event.target.classList.add('bg-red-200', 'border', 'border-red-500');
+                buttons.forEach(btn => {
+                    if (btn.dataset.answer === quizData.correct_answer) {
+                         btn.classList.add('bg-green-200', 'border', 'border-green-500');
+                    }
+                });
+                quizFeedback.innerHTML = `<div class="p-3 bg-red-100 text-red-800 rounded-md text-center">🤔 Yanlış. Doğru cevap <strong>${quizData.correct_answer.replace(" Clause", " Cümleciği")}</strong> olmalıydı. ${quizData.explanation_tr}</div>`;
+            }
+        }
+
+
+        // --- ANALİZ BÖLÜMÜ SCRIPT ---
+        const sentenceInput = document.getElementById('sentenceInput');
+        const analyzeBtn = document.getElementById('analyzeBtn');
+        const aiLoader = document.getElementById('aiLoader');
+        const analysisResult = document.getElementById('analysisResult');
+
+        analyzeBtn.addEventListener('click', handleAnalysis);
+
+        async function handleAnalysis() {
+            const sentence = sentenceInput.value.trim();
+            if (!sentence) {
+                analysisResult.innerHTML = '<p class="text-red-600 text-center">Lütfen analiz etmek için bir cümle girin.</p>';
+                return;
+            }
+
+            aiLoader.classList.remove('hidden');
+            analysisResult.innerHTML = '';
+            analyzeBtn.disabled = true;
+
+            const prompt = `Analyze the following English sentence for a Turkish-speaking language learner. Identify the main clause and all subordinate clauses. For each subordinate clause, specify its type (Adjective Clause, Adverb Clause, or Noun Clause) and provide a brief explanation of its function in Turkish. Sentence: "${sentence}" Your response MUST be a single, valid JSON object. The JSON object must have these exact keys: "main_clause", "subordinate_clauses". Each object in subordinate_clauses must have: "clause", "type", "explanation_tr".`;
+            const generationConfig = {
+                responseMimeType: "application/json",
+                responseSchema: {
+                    type: "OBJECT",
+                    properties: {
+                        "main_clause": { "type": "STRING" },
+                        "subordinate_clauses": {
+                            "type": "ARRAY",
+                            "items": {
+                                "type": "OBJECT",
+                                "properties": {
+                                    "clause": { "type": "STRING" },
+                                    "type": { "type": "STRING" },
+                                    "explanation_tr": { "type": "STRING" }
+                                },
+                                "required": ["clause", "type", "explanation_tr"]
+                            }
+                        }
+                    },
+                    required: ["main_clause", "subordinate_clauses"]
+                }
+            };
+
+            try {
+                const result = await callGemini(prompt, generationConfig);
+                displayResults(result);
+            } catch (error) {
+                console.error('Error during analysis:', error);
+                analysisResult.innerHTML = '<p class="text-red-600 text-center">Analiz sırasında bir hata oluştu. Lütfen cümlenizi kontrol edip tekrar deneyin.</p>';
+            } finally {
+                aiLoader.classList.add('hidden');
+                analyzeBtn.disabled = false;
+            }
+        }
+
+        function displayResults(data) {
+            let html = `<h4 class="font-semibold text-lg mb-4">Analiz Sonuçları:</h4>`;
+            html += `<div class="mb-4"><p class="text-sm font-medium text-gray-500">Ana Cümle (Main Clause)</p><p class="p-3 bg-blue-50 border border-blue-200 rounded-md main-clause">${data.main_clause}</p></div>`;
+            if (data.subordinate_clauses && data.subordinate_clauses.length > 0) {
+                html += `<p class="text-sm font-medium text-gray-500">Yan Cümle(ler) (Subordinate Clause)</p>`;
+                data.subordinate_clauses.forEach(sc => {
+                    html += `<div class="mt-2 p-3 bg-rose-50 border border-rose-200 rounded-md"><p class="sub-clause">${sc.clause}</p><p class="mt-2 text-sm"><strong>Tür:</strong> ${sc.type}</p><p class="mt-1 text-sm"><strong>İşlevi:</strong> ${sc.explanation_tr}</p></div>`;
+                });
+            } else {
+                 html += `<p class="text-center text-gray-600 mt-4">Bu cümlede bir yan cümlecik bulunamadı. Bu basit bir cümledir.</p>`;
+            }
+            analysisResult.innerHTML = html;
+        }
+
+        // --- ORTAK GEMINI API ÇAĞRISI ---
+        async function callGemini(prompt, generationConfig, retries = 3, delay = 1000) {
+            const apiKey = "AIzaSyAuFtUiTGRQPMPlOXfcLr_tO--VQwLZwZE";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+            const payload = { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig };
+
+            for (let i = 0; i < retries; i++) {
+                try {
+                    const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    const result = await response.json();
+                    if (result.candidates && result.candidates[0].content && result.candidates[0].content.parts[0]) {
+                        return JSON.parse(result.candidates[0].content.parts[0].text);
+                    } else { throw new Error('Invalid response structure from API'); }
+                } catch (error) {
+                    if (i === retries - 1) throw error;
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+        }
+    </script>
+</body>
+</html>

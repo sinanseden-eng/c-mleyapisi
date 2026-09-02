@@ -1,344 +1,1003 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>İngilizce Cümle Yapısı Rehberi</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            scroll-behavior: smooth;
-        }
-        .card {
-            background-color: white;
-            border-radius: 0.75rem;
-            border: 1px solid #e5e7eb;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-        }
-        .main-clause {
-            color: #1d4ed8; /* blue-700 */
-            font-weight: 600;
-        }
-        .sub-clause {
-            color: #be123c; /* rose-700 */
-            font-style: italic;
-        }
-        .highlight {
-            background-color: #fef9c3; /* yellow-100 */
-            padding: 0.1rem 0.3rem;
-            border-radius: 0.25rem;
-            border: 1px solid #fde047; /* yellow-300 */
-        }
-        h2 {
-            scroll-margin-top: 2rem;
-        }
-        .loader {
-            border: 4px solid #f3f3f3;
-            border-radius: 50%;
-            border-top: 4px solid #3498db;
-            width: 24px;
-            height: 24px;
-            animation: spin 2s linear infinite;
-        }
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16261f">
+  <meta name="description" content="İngilizce cümle yapısını adım adım öğreten etkileşimli çalışma laboratuvarı.">
+  <title>Cümle Lab — İngilizce Cümle Yapısı</title>
+  <style>
+    :root {
+      --ink: #17211c;
+      --muted: #617068;
+      --paper: #f5f2e9;
+      --surface: #fffdf7;
+      --surface-2: #ece8dc;
+      --line: #d8d2c3;
+      --green: #1f6a4f;
+      --green-dark: #164c3a;
+      --green-soft: #d9eadf;
+      --coral: #df6c4f;
+      --coral-soft: #f8ddd4;
+      --blue: #356fa3;
+      --blue-soft: #dce9f4;
+      --gold: #c88a25;
+      --gold-soft: #f5e6c6;
+      --shadow: 0 18px 50px rgba(33, 48, 40, .10);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%, rgba(223,108,79,.10), transparent 26rem),
+        radial-gradient(circle at 96% 17%, rgba(53,111,163,.10), transparent 28rem),
+        var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    button, select { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid rgba(53,111,163,.42); outline-offset: 3px; }
+    .skip-link { position: fixed; left: 1rem; top: -4rem; z-index: 99; background: #fff; padding: .75rem 1rem; border-radius: 12px; }
+    .skip-link:focus { top: 1rem; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid rgba(216,210,195,.82);
+      background: rgba(245,242,233,.88);
+      backdrop-filter: blur(16px);
+    }
+    .nav {
+      width: min(1180px, calc(100% - 2rem));
+      min-height: 72px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand { display: flex; align-items: center; gap: .72rem; text-decoration: none; font-weight: 850; letter-spacing: -.03em; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 13px; background: var(--ink); color: #fff; font-size: .84rem; }
+    .nav-links { display: flex; align-items: center; gap: .35rem; }
+    .nav-links a { padding: .55rem .78rem; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 700; font-size: .89rem; }
+    .nav-links a:hover { background: rgba(255,255,255,.72); color: var(--ink); }
+    .icon-btn { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.74); cursor: pointer; font-weight: 800; }
+
+    main { width: min(1180px, calc(100% - 2rem)); margin: auto; }
+    .hero { padding: clamp(3.8rem, 8vw, 7.2rem) 0 3rem; display: grid; grid-template-columns: 1.14fr .86fr; gap: clamp(2rem, 7vw, 6rem); align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: .5rem; color: var(--green-dark); font-size: .78rem; font-weight: 850; text-transform: uppercase; letter-spacing: .13em; }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--coral); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: .85rem 0 1.25rem; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.25rem, 8vw, 6.55rem); line-height: .93; letter-spacing: -.055em; font-weight: 700; }
+    h1 em { color: var(--green); font-style: italic; font-weight: 500; }
+    .lead { max-width: 640px; color: var(--muted); font-size: clamp(1.02rem, 2vw, 1.25rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+    .btn { border: 0; border-radius: 14px; padding: .88rem 1.15rem; display: inline-flex; align-items: center; justify-content: center; gap: .55rem; cursor: pointer; text-decoration: none; font-weight: 800; transition: transform .18s ease, background .18s ease; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--ink); color: #fff; box-shadow: 0 10px 24px rgba(23,33,28,.18); }
+    .btn-primary:hover { background: var(--green-dark); }
+    .btn-secondary { background: rgba(255,255,255,.7); border: 1px solid var(--line); }
+    .btn-coral { background: var(--coral); color: #fff; }
+    .btn-small { padding: .66rem .86rem; font-size: .88rem; border-radius: 12px; }
+    .btn:disabled { cursor: not-allowed; opacity: .55; transform: none; }
+
+    .sentence-card { position: relative; min-height: 385px; padding: 1.5rem; border: 1px solid var(--line); border-radius: 34px; background: var(--surface); box-shadow: var(--shadow); transform: rotate(1.2deg); overflow: hidden; }
+    .sentence-card::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 42px, rgba(53,111,163,.085) 42px 43px); pointer-events: none; }
+    .paper-tag { position: relative; display: inline-flex; padding: .4rem .65rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--muted); font-size: .74rem; font-weight: 800; }
+    .sentence-demo { position: relative; margin: 3.2rem .4rem 2.4rem; font-family: Georgia, serif; font-size: clamp(1.75rem, 3.3vw, 2.6rem); line-height: 1.25; letter-spacing: -.025em; }
+    .subject-ink { text-decoration: underline 4px var(--blue); text-underline-offset: 8px; }
+    .verb-ink { text-decoration: underline 4px var(--coral); text-underline-offset: 8px; }
+    .clause-ink { background: var(--gold-soft); border-radius: 6px; padding: 0 .18em; }
+    .legend { position: relative; display: grid; gap: .55rem; }
+    .legend-row { display: flex; align-items: center; gap: .55rem; color: var(--muted); font-size: .86rem; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+    .dashboard { margin: 1rem 0 5.5rem; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255,255,255,.58); overflow: hidden; }
+    .stat { padding: 1.2rem 1.35rem; border-right: 1px solid var(--line); }
+    .stat:last-child { border: 0; }
+    .stat-label { color: var(--muted); font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+    .stat-value { display: block; margin-top: .18rem; font-family: Georgia, serif; font-size: 1.75rem; line-height: 1.1; }
+
+    section { scroll-margin-top: 96px; }
+    .section { padding: 1.8rem 0 5.8rem; }
+    .section-heading { max-width: 740px; margin-bottom: 2rem; }
+    .kicker { color: var(--coral); font-size: .77rem; font-weight: 900; text-transform: uppercase; letter-spacing: .12em; }
+    h2 { margin: .45rem 0 .9rem; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.1rem, 5vw, 3.65rem); line-height: 1.04; letter-spacing: -.04em; }
+    .section-heading p { color: var(--muted); font-size: 1.05rem; }
+
+    .path-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: .8rem; }
+    .path-card { min-height: 198px; padding: 1.15rem; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); position: relative; overflow: hidden; }
+    .path-card::after { content: attr(data-step); position: absolute; right: .7rem; bottom: -.72rem; color: rgba(31,106,79,.08); font: 700 5.2rem/1 Georgia, serif; }
+    .path-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: var(--green-soft); color: var(--green-dark); font-weight: 900; }
+    .path-card h3 { margin: 1rem 0 .3rem; font-size: 1.05rem; }
+    .path-card p { position: relative; z-index: 1; color: var(--muted); font-size: .88rem; }
+
+    .foundation-strip { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-bottom: 1rem; }
+    .term-card { padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.6); }
+    .term-card b { display: block; margin-bottom: .2rem; }
+    .term-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .term-card h3 { margin: 0 0 .55rem; font: 700 1.3rem/1.2 Georgia, serif; }
+    .intro-example { margin-top: 1rem; padding: .82rem .9rem; border-radius: 13px; background: var(--surface-2); font-size: .92rem; }
+    .chapter-title { font-size: clamp(1.35rem, 3vw, 1.8rem) !important; }
+    .example-heading { display: block; margin: 1rem 0 .45rem; font-size: .9rem; }
+    .example-list { margin: 0; padding-left: 1.2rem; display: grid; gap: .48rem; }
+    .connector { display: inline-block; padding: .08rem .36rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface-2); font: 750 .86rem ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .combined-example { margin-top: 1.1rem; padding: .95rem; border-radius: 14px; background: var(--blue-soft); border: 1px solid rgba(53,111,163,.24); }
+    .combined-example b { color: var(--green-dark); }
+    .combined-example em { color: #a74730; }
+    .clause-compare { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 26px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+    .clause-card { padding: clamp(1.25rem, 4vw, 2rem); }
+    .clause-card + .clause-card { border-left: 1px solid var(--line); }
+    .clause-card.main { border-top: 6px solid var(--green); }
+    .clause-card.dependent { border-top: 6px solid var(--coral); }
+    .clause-card .term-en { color: var(--muted); font-size: .76rem; font-weight: 850; text-transform: uppercase; letter-spacing: .08em; }
+    .clause-card h3 { margin: .28rem 0 .55rem; font: 700 1.55rem/1.15 Georgia, serif; }
+    .clause-card > p { color: var(--muted); }
+    .formula { display: inline-flex; margin: .3rem 0 1rem; padding: .38rem .58rem; border-radius: 9px; background: var(--surface-2); font: 800 .82rem ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .feature-list { margin: 0; padding: 0; list-style: none; display: grid; gap: .58rem; }
+    .feature-list li { display: flex; align-items: flex-start; gap: .55rem; font-size: .9rem; }
+    .feature-list li::before { content: "✓"; color: var(--green); font-weight: 950; }
+    .clause-card.dependent .feature-list li::before { color: var(--coral); }
+    .anatomy-demo { margin-top: 1rem; padding: clamp(1.2rem, 4vw, 2rem); border-radius: 24px; background: var(--ink); color: #fff; }
+    .anatomy-demo-label { color: rgba(255,255,255,.62); font-size: .75rem; font-weight: 850; text-transform: uppercase; letter-spacing: .1em; }
+    .anatomy-sentence { margin: .9rem 0 1.2rem; font: 500 clamp(1.35rem, 3.5vw, 2.15rem)/1.55 Georgia, serif; }
+    .dependent-block, .main-block { padding: .08em .2em; border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    .dependent-block { background: var(--coral); }
+    .main-block { background: var(--green); }
+    .anatomy-notes { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; }
+    .anatomy-note { padding: .78rem; border: 1px solid rgba(255,255,255,.13); border-radius: 13px; background: rgba(255,255,255,.07); color: rgba(255,255,255,.72); font-size: .84rem; }
+    .anatomy-note b { display: block; color: #fff; }
+    .misconception { margin-top: 1rem; padding: .85rem 1rem; border: 1px solid rgba(200,138,37,.35); border-radius: 15px; background: var(--gold-soft); color: #60430f; font-size: .9rem; }
+
+    .concept-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 1rem; align-items: stretch; }
+    .concept-menu { display: grid; gap: .65rem; }
+    .concept-tab { width: 100%; padding: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border: 1px solid var(--line); border-radius: 17px; background: rgba(255,255,255,.62); text-align: left; cursor: pointer; }
+    .concept-tab strong { display: block; font-size: .98rem; }
+    .concept-tab span { color: var(--muted); font-size: .8rem; }
+    .concept-tab[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .concept-tab[aria-selected="true"] span { color: rgba(255,255,255,.72); }
+    .concept-panel { padding: clamp(1.35rem, 4vw, 2.5rem); border-radius: 26px; background: var(--ink); color: #fff; box-shadow: var(--shadow); }
+    .concept-panel .pill { display: inline-flex; padding: .35rem .55rem; border-radius: 999px; background: rgba(255,255,255,.12); color: #d8eee4; font-size: .73rem; font-weight: 850; }
+    .concept-panel h3 { margin: 1rem 0 .45rem; font: 700 clamp(1.7rem, 4vw, 2.65rem)/1.08 Georgia, serif; }
+    .concept-panel > p { color: rgba(255,255,255,.72); }
+    .example-box { margin-top: 1.4rem; padding: 1.15rem; border-radius: 17px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.12); }
+    .example-line { font: 500 1.12rem/1.65 Georgia, serif; }
+    .rule-grid { margin-top: 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
+    .rule { padding: .85rem; border-radius: 14px; background: rgba(255,255,255,.07); }
+    .rule b { display: block; color: #fff; font-size: .82rem; }
+    .rule span { color: rgba(255,255,255,.66); font-size: .78rem; }
+
+    .lab-shell { border: 1px solid var(--line); border-radius: 28px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+    .lab-top { padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); background: #ece8dc; }
+    .lab-steps { display: flex; gap: .4rem; }
+    .step-dot { width: 35px; height: 35px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--muted); font-weight: 850; font-size: .8rem; }
+    .step-dot.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .step-dot.done { background: var(--green); border-color: var(--green); color: #fff; }
+    .lab-count { color: var(--muted); font-size: .82rem; font-weight: 800; }
+    .lab-content { padding: clamp(1.25rem, 4vw, 2.5rem); }
+    .lab-label { color: var(--green); font-size: .78rem; font-weight: 900; text-transform: uppercase; letter-spacing: .1em; }
+    .lab-prompt { margin: .5rem 0 .8rem; font: 700 clamp(1.35rem, 3vw, 2rem)/1.25 Georgia, serif; }
+    .lab-sentence { margin: 1.2rem 0; padding: 1.2rem; border-left: 5px solid var(--coral); border-radius: 0 16px 16px 0; background: var(--coral-soft); font: 500 clamp(1.1rem, 2.5vw, 1.42rem)/1.6 Georgia, serif; }
+    .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; margin-top: 1.1rem; }
+    .option { min-height: 66px; padding: .82rem; border: 1px solid var(--line); border-radius: 15px; background: #fff; cursor: pointer; font-weight: 750; text-align: left; transition: border .18s, transform .18s, background .18s; }
+    .option:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--green); }
+    .option.correct { border-color: var(--green); background: var(--green-soft); color: var(--green-dark); }
+    .option.wrong { border-color: var(--coral); background: var(--coral-soft); }
+    .feedback { min-height: 0; margin-top: 1rem; border-radius: 15px; }
+    .feedback.visible { padding: .9rem 1rem; background: var(--blue-soft); border: 1px solid rgba(53,111,163,.28); }
+    .feedback strong { display: block; margin-bottom: .18rem; }
+    .lab-actions { margin-top: 1rem; display: flex; justify-content: space-between; gap: .7rem; }
+
+    .practice-controls { margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .segmented { display: inline-flex; padding: .3rem; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.6); }
+    .segment { border: 0; border-radius: 10px; padding: .54rem .75rem; background: transparent; cursor: pointer; color: var(--muted); font-weight: 800; font-size: .83rem; }
+    .segment.active { background: var(--ink); color: #fff; }
+    .quiz-grid { display: grid; grid-template-columns: .72fr 1.28fr; gap: 1rem; }
+    .mastery-card { padding: 1.25rem; border: 1px solid var(--line); border-radius: 22px; background: rgba(255,255,255,.64); }
+    .mastery-card h3 { margin-bottom: 1rem; }
+    .bank-list { display: grid; gap: .48rem; }
+    .bank-category { width: 100%; padding: .72rem .78rem; border: 1px solid var(--line); border-radius: 13px; background: #fff; cursor: pointer; text-align: left; }
+    .bank-category:hover { border-color: var(--green); }
+    .bank-category.active { border-color: var(--ink); background: var(--ink); color: #fff; }
+    .bank-cat-top { display: flex; align-items: center; justify-content: space-between; gap: .7rem; font-size: .84rem; font-weight: 820; }
+    .bank-cat-top small { color: var(--muted); font-size: .72rem; }
+    .bank-category.active .bank-cat-top small { color: rgba(255,255,255,.65); }
+    .bank-cat-track { height: 5px; margin-top: .5rem; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .bank-cat-track span { display: block; height: 100%; border-radius: inherit; background: var(--green); }
+    .bank-category.active .bank-cat-track { background: rgba(255,255,255,.18); }
+    .bank-category.active .bank-cat-track span { background: #79c59e; }
+    .bank-note { margin-top: 1rem; padding-top: .85rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .78rem; }
+    .mastery-row { margin: .9rem 0; }
+    .mastery-meta { display: flex; justify-content: space-between; gap: 1rem; font-size: .84rem; font-weight: 750; }
+    .bar { height: 9px; margin-top: .38rem; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+    .bar span { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--green); transition: width .45s ease; }
+    .quiz-card { padding: clamp(1.3rem, 4vw, 2.2rem); border-radius: 22px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .quiz-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: .8rem; font-weight: 800; }
+    .quiz-sentence { margin: 1.2rem 0; font: 500 clamp(1.3rem, 3vw, 1.9rem)/1.5 Georgia, serif; }
+    mark { padding: .04em .16em; border-radius: 5px; color: inherit; background: var(--gold-soft); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+    .quiz-options { display: grid; gap: .62rem; }
+    .quiz-options .option { min-height: 58px; }
+    .quiz-summary { text-align: center; padding: 1rem 0; }
+    .score-ring { width: 118px; height: 118px; margin: .5rem auto 1.2rem; display: grid; place-items: center; border-radius: 50%; background: conic-gradient(var(--green) var(--score-angle, 0deg), var(--surface-2) 0); position: relative; }
+    .score-ring::after { content: ""; position: absolute; width: 88px; height: 88px; border-radius: 50%; background: var(--surface); }
+    .score-ring b { position: relative; z-index: 1; font: 700 1.8rem Georgia, serif; }
+
+    .ai-shell { display: grid; grid-template-columns: .78fr 1.22fr; gap: 1rem; align-items: stretch; }
+    .ai-input-card, .ai-output-card { border-radius: 24px; overflow: hidden; }
+    .ai-input-card { padding: clamp(1.25rem, 4vw, 2rem); background: var(--ink); color: #fff; }
+    .ai-input-card label { display: block; margin-bottom: .55rem; font-weight: 820; }
+    .ai-input-card textarea { width: 100%; min-height: 150px; resize: vertical; padding: 1rem; border: 1px solid rgba(255,255,255,.18); border-radius: 15px; background: rgba(255,255,255,.09); color: #fff; font: 500 1rem/1.55 inherit; }
+    .ai-input-card textarea::placeholder { color: rgba(255,255,255,.48); }
+    .input-meta { display: flex; justify-content: space-between; gap: 1rem; margin: .45rem 0 1rem; color: rgba(255,255,255,.58); font-size: .76rem; }
+    .ai-input-card .btn { width: 100%; }
+    .sample-label { display: block; margin: 1.2rem 0 .5rem; color: rgba(255,255,255,.62); font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+    .sample-list { display: flex; flex-wrap: wrap; gap: .42rem; }
+    .sample-btn { border: 1px solid rgba(255,255,255,.17); border-radius: 999px; padding: .45rem .62rem; background: rgba(255,255,255,.07); color: #fff; cursor: pointer; font-size: .76rem; }
+    .sample-btn:hover { background: rgba(255,255,255,.14); }
+    .ai-output-card { min-height: 430px; padding: clamp(1.25rem, 4vw, 2rem); border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow); }
+    .ai-empty { height: 100%; min-height: 360px; display: grid; place-items: center; text-align: center; color: var(--muted); }
+    .ai-empty-mark { width: 64px; height: 64px; margin: 0 auto .8rem; display: grid; place-items: center; border-radius: 20px; background: var(--green-soft); color: var(--green-dark); font: 850 1rem ui-monospace, monospace; }
+    .ai-status { padding: .8rem; border-radius: 13px; background: var(--blue-soft); }
+    .ai-status.error { background: var(--coral-soft); color: #762d1d; }
+    .analysis-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+    .analysis-heading h3 { margin: 0; }
+    .ai-badge { padding: .3rem .5rem; border-radius: 999px; background: var(--green-soft); color: var(--green-dark); font-size: .7rem; font-weight: 850; }
+    .analysis-block { margin-top: .9rem; padding: .9rem; border: 1px solid var(--line); border-radius: 14px; }
+    .analysis-block > b { display: block; margin-bottom: .32rem; font-size: .78rem; text-transform: uppercase; letter-spacing: .07em; }
+    .verb-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .verb-tag { padding: .28rem .5rem; border-radius: 8px; background: var(--coral-soft); color: #8b3521; font-weight: 800; font-size: .8rem; }
+    .clause-result { margin-top: .55rem; padding: .72rem; border-left: 4px solid var(--coral); border-radius: 0 10px 10px 0; background: #fff8f4; }
+    .clause-result small { display: block; margin-top: .3rem; color: var(--muted); }
+    .analysis-steps { margin: .35rem 0 0; padding-left: 1.2rem; }
+    .analysis-steps li + li { margin-top: .38rem; }
+    .ai-disclaimer { margin-top: .9rem; color: var(--muted); font-size: .75rem; }
+
+    .transfer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .transfer-card { padding: 1.35rem; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); }
+    .transfer-card h3 { margin-bottom: .4rem; }
+    .transfer-card p { color: var(--muted); }
+    .checklist { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: .6rem; }
+    .checklist li { display: flex; align-items: flex-start; gap: .65rem; }
+    .check { flex: 0 0 auto; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 8px; background: var(--green-soft); color: var(--green-dark); font-size: .76rem; font-weight: 950; }
+    details { border-top: 1px solid var(--line); }
+    summary { padding: 1rem 0; cursor: pointer; font-weight: 820; }
+    details p { padding-bottom: .75rem; }
+
+    .final-cta { margin: 0 0 5rem; padding: clamp(1.5rem, 5vw, 3rem); border-radius: 28px; background: var(--green-dark); color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 2rem; }
+    .final-cta h2 { margin-bottom: .45rem; font-size: clamp(2rem, 4vw, 3rem); }
+    .final-cta p { margin: 0; color: rgba(255,255,255,.72); }
+    footer { padding: 1.5rem 0 2.2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .83rem; display: flex; justify-content: space-between; gap: 1rem; }
+
+    .toast { position: fixed; right: 1rem; bottom: 1rem; z-index: 50; max-width: 360px; padding: .82rem 1rem; border-radius: 14px; background: var(--ink); color: #fff; box-shadow: var(--shadow); transform: translateY(140%); transition: transform .26s ease; }
+    .toast.show { transform: translateY(0); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    body.high-contrast { --paper: #fff; --surface: #fff; --surface-2: #e9e9e9; --ink: #050505; --muted: #3d3d3d; --line: #777; --green: #005b3b; --green-dark: #003b27; --coral: #b73717; --blue: #145c91; }
+
+    @media (max-width: 900px) {
+      .nav-links a { display: none; }
+      .hero, .concept-layout, .quiz-grid, .ai-shell { grid-template-columns: 1fr; }
+      .sentence-card { max-width: 650px; transform: none; }
+      .path-grid { grid-template-columns: repeat(2, 1fr); }
+      .path-card:last-child { grid-column: span 2; }
+      .dashboard { grid-template-columns: repeat(2, 1fr); }
+      .stat:nth-child(2) { border-right: 0; }
+      .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    }
+    @media (max-width: 620px) {
+      main, .nav { width: min(100% - 1.15rem, 1180px); }
+      .hero { padding-top: 3rem; }
+      h1 { font-size: clamp(3rem, 17vw, 4.5rem); }
+      .path-grid, .transfer-grid, .options, .rule-grid, .foundation-strip, .clause-compare, .anatomy-notes { grid-template-columns: 1fr; }
+      .path-card:last-child { grid-column: auto; }
+      .clause-card + .clause-card { border-left: 0; border-top: 1px solid var(--line); }
+      .clause-card.dependent { border-top: 6px solid var(--coral); }
+      .lab-top, .final-cta { align-items: flex-start; flex-direction: column; }
+      .lab-actions { flex-direction: column-reverse; }
+      .lab-actions .btn { width: 100%; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
 </head>
-<body class="bg-gray-50 text-gray-800">
+<body>
+  <a class="skip-link" href="#main">İçeriğe geç</a>
+  <header class="topbar">
+    <nav class="nav" aria-label="Ana menü">
+      <a class="brand" href="#top"><span class="brand-mark">S·V</span><span>Cümle Lab</span></a>
+      <div class="nav-links">
+        <a href="#temel-ayrim">Temel ayrım</a>
+        <a href="#yol">Yöntem</a>
+        <a href="#kavramlar">Kavramlar</a>
+        <a href="#laboratuvar">Laboratuvar</a>
+        <a href="#test">Karma test</a>
+        <a href="#ai-analyzer">AI analiz</a>
+        <button id="contrastBtn" class="icon-btn" type="button" aria-label="Yüksek karşıtlığı aç" title="Karşıtlık">Aa</button>
+      </div>
+    </nav>
+  </header>
 
-    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+  <main id="main">
+    <section class="hero" id="top">
+      <div>
+        <span class="eyebrow">YDS için cümle anatomisi</span>
+        <h1>Fiili bul.<br>Sınırı çiz.<br><em>İşlevi tanı.</em></h1>
+        <p class="lead">Ezberlenecek bir terimler duvarı değil; uzun İngilizce cümleleri parçalayarak anlamaya yarayan, kısa ve ölçülebilir bir çalışma rotası.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#laboratuvar">Çözümlemeye başla <span aria-hidden="true">→</span></a>
+          <a class="btn btn-secondary" href="#kavramlar">Önce kavramları gör</a>
+        </div>
+      </div>
+      <aside class="sentence-card" aria-label="Örnek cümle çözümlemesi">
+        <span class="paper-tag">1 cümle · 2 yüklem · 1 yan cümle</span>
+        <p class="sentence-demo"><span class="subject-ink">The report</span> <span class="clause-ink">that the committee prepared</span> <span class="verb-ink">clarifies</span> the issue.</p>
+        <div class="legend">
+          <div class="legend-row"><span class="legend-dot" style="background:var(--blue)"></span> Özne çekirdeği: <strong>the report</strong></div>
+          <div class="legend-row"><span class="legend-dot" style="background:var(--gold)"></span> “Report” ismini niteleyen sıfat cümleciği</div>
+          <div class="legend-row"><span class="legend-dot" style="background:var(--coral)"></span> Ana yüklem: <strong>clarifies</strong></div>
+        </div>
+      </aside>
+    </section>
 
-        <!-- Başlık -->
-        <header class="text-center mb-12">
-            <h1 class="text-4xl md:text-5xl font-bold text-gray-900">İngilizce Cümle Yapısı Rehberi</h1>
-            <p class="mt-4 text-lg text-gray-600">Ana Cümle, Yan Cümle ve Cümlecik Türlerini Anlama Kılavuzu</p>
-        </header>
+    <section class="section" id="temel-ayrim">
+      <div class="section-heading">
+        <span class="kicker">Başlangıç</span>
+        <h2>Bölüm 1: Temel Kavramlar: Cümle ve Cümlecik</h2>
+      </div>
 
-        <!-- BÖLÜM 1: TEMEL KAVRAMLAR -->
-        <section id="temel-kavramlar" class="mb-12">
-            <h2 class="text-3xl font-bold mb-6 border-l-4 border-gray-500 pl-4">Bölüm 1: Temel Kavramlar: Cümle ve Cümlecik</h2>
-            <div class="card">
-                <h3 class="font-semibold text-xl mb-2">Sentence (Cümle) Nedir?</h3>
-                <p class="text-gray-700">Bir **cümle**, kendi başına tam bir anlam ifade eden, bir özne (subject) ve bir fiil (verb) içeren en temel yapıdır. Nokta ile biter.</p>
-                <p class="mt-4 p-3 bg-gray-100 rounded-md">Örnek: <strong class="main-clause">The dog barks.</strong> (Köpek havlar.)</p>
-            </div>
-            <div class="card">
-                <h3 class="font-semibold text-xl mb-2">Clause (Cümlecik) Nedir?</h3>
-                <p class="text-gray-700">Bir **cümlecik** de kendi içinde bir özne ve fiil barındırır, ancak her zaman tek başına tam bir cümle oluşturmayabilir. Cümlecikler, daha büyük bir cümlenin parçalarıdır.</p>
-                 <p class="mt-4 p-3 bg-gray-100 rounded-md">Örnek: <em class="sub-clause">...because the dog is hungry.</em> (...çünkü köpek aç.) - Bu tek başına bir cümle değildir.</p>
-            </div>
-        </section>
+      <div class="foundation-strip">
+        <article class="term-card">
+          <h3>Sentence (Cümle) Nedir?</h3>
+          <p>Bir <strong>cümle</strong>, kendi başına tam bir anlam ifade eden, bir özne (subject) ve bir fiil (verb) içeren en temel yapıdır. Nokta ile biter.</p>
+          <div class="intro-example">Örnek: <strong>The dog barks.</strong> (Köpek havlar.)</div>
+        </article>
+        <article class="term-card">
+          <h3>Clause (Cümlecik) Nedir?</h3>
+          <p>Bir <strong>cümlecik</strong> de kendi içinde bir özne ve fiil barındırır, ancak her zaman tek başına tam bir cümle oluşturmayabilir. Cümlecikler, daha büyük bir cümlenin parçalarıdır.</p>
+          <div class="intro-example">Örnek: <em>...because the dog is hungry.</em> (...çünkü köpek aç.) — Bu tek başına bir cümle değildir.</div>
+        </article>
+      </div>
 
-        <!-- BÖLÜM 2: ANA CÜMLE -->
-        <section id="ana-cumle" class="mb-12">
-            <h2 class="text-3xl font-bold mb-6 border-l-4 border-blue-500 pl-4">Bölüm 2: Ana Cümle (Main / Independent Clause)</h2>
-            <div class="card">
-                <p class="mb-4 text-gray-700">Ana cümlecik, bir cümlenin temel direğidir. Kendi başına ayakta durabilir ve tam bir anlam ifade eder. Her tam cümlenin içinde en az bir tane ana cümlecik bulunur.</p>
-                <h4 class="font-semibold text-lg mb-2">Örnekler:</h4>
-                <ul class="list-disc list-inside space-y-2 text-gray-800">
-                    <li><strong class="main-clause">She read a book.</strong> (O bir kitap okudu.)</li>
-                    <li><strong class="main-clause">The weather was beautiful.</strong> (Hava güzeldi.)</li>
-                    <li><strong class="main-clause">We will go to the cinema.</strong> (Sinemaya gideceğiz.)</li>
-                </ul>
-            </div>
-        </section>
+      <div class="clause-compare">
+        <article class="clause-card main">
+          <h3 class="chapter-title">Bölüm 2: Ana Cümle (Main / Independent Clause)</h3>
+          <p>Ana cümlecik, bir cümlenin temel direğidir. Kendi başına ayakta durabilir ve tam bir anlam ifade eder. Her tam cümlenin içinde en az bir tane ana cümlecik bulunur.</p>
+          <strong class="example-heading">Örnekler:</strong>
+          <ul class="example-list">
+            <li><strong>She read a book.</strong> (O bir kitap okudu.)</li>
+            <li><strong>The weather was beautiful.</strong> (Hava güzeldi.)</li>
+            <li><strong>We will go to the cinema.</strong> (Sinemaya gideceğiz.)</li>
+          </ul>
+        </article>
+        <article class="clause-card dependent">
+          <h3 class="chapter-title">Bölüm 3: Yan Cümle (Subordinate / Dependent Clause)</h3>
+          <p>Yan cümlecik, tek başına tam bir anlam ifade etmez. Anlamını tamamlamak için mutlaka bir ana cümleye bağlanması gerekir. Genellikle <span class="connector">because</span>, <span class="connector">when</span>, <span class="connector">if</span>, <span class="connector">which</span>, <span class="connector">that</span> gibi bağlaçlarla başlarlar.</p>
+          <strong class="example-heading">Örnekler (Tek Başına Anlamsız):</strong>
+          <ul class="example-list">
+            <li><em>...although it was raining.</em> (...yağmur yağıyor olmasına rağmen.)</li>
+            <li><em>...who lives next door.</em> (...yan kapıda yaşayan.)</li>
+            <li><em>...after the class ended.</em> (...ders bittikten sonra.)</li>
+          </ul>
+          <div class="combined-example"><strong>Birleştirilmiş Hali:</strong><br><b>We went for a walk</b> <em>although it was raining.</em><br>(Yağmur yağıyor olmasına rağmen yürüyüşe çıktık.)</div>
+        </article>
+      </div>
+    </section>
 
-        <!-- BÖLÜM 3: YAN CÜMLE -->
-        <section id="yan-cumle" class="mb-12">
-            <h2 class="text-3xl font-bold mb-6 border-l-4 border-rose-500 pl-4">Bölüm 3: Yan Cümle (Subordinate / Dependent Clause)</h2>
-            <div class="card">
-                <p class="mb-4 text-gray-700">Yan cümlecik, tek başına tam bir anlam ifade etmez. Anlamını tamamlamak için mutlaka bir ana cümleye bağlanması gerekir. Genellikle `because`, `when`, `if`, `which`, `that` gibi bağlaçlarla başlarlar.</p>
-                <h4 class="font-semibold text-lg mb-2">Örnekler (Tek Başına Anlamsız):</h4>
-                <ul class="list-disc list-inside space-y-2 text-gray-800">
-                    <li><em class="sub-clause">...although it was raining.</em> (...yağmur yağıyor olmasına rağmen.)</li>
-                    <li><em class="sub-clause">...who lives next door.</em> (...yan kapıda yaşayan.)</li>
-                    <li><em class="sub-clause">...after the class ended.</em> (...ders bittikten sonra.)</li>
-                </ul>
-                 <p class="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-md">
-                    <strong>Birleştirilmiş Hali:</strong> <strong class="main-clause">We went for a walk</strong> <em class="sub-clause">although it was raining.</em><br>
-                    (Yağmur yağıyor olmasına rağmen yürüyüşe çıktık.)
-                </p>
-            </div>
-        </section>
+    <section class="dashboard" aria-label="Öğrenme özeti">
+      <div class="stat"><span class="stat-label">Tamamlanan oturum</span><strong class="stat-value" id="sessionsStat">0</strong></div>
+      <div class="stat"><span class="stat-label">Toplam doğru</span><strong class="stat-value" id="correctStat">0</strong></div>
+      <div class="stat"><span class="stat-label">Tekrar kuyruğu</span><strong class="stat-value" id="reviewStat">0</strong></div>
+      <div class="stat"><span class="stat-label">Genel başarı</span><strong class="stat-value" id="masteryStat">—</strong></div>
+    </section>
 
-        <!-- BÖLÜM 4: YAN CÜMLE TÜRLERİ -->
-        <section id="yan-cumle-turleri" class="mb-12">
-            <h2 class="text-3xl font-bold mb-6 border-l-4 border-green-500 pl-4">Bölüm 4: Yan Cümle Türleri</h2>
-            <p class="mb-6 text-gray-700">Yan cümleler, ana cümle içinde farklı görevler üstlenirler. Bu görevlere göre üçe ayrılırlar:</p>
-            
-            <div class="card">
-                <h3 class="font-semibold text-xl mb-2">4.1. Adjective Clause (Sıfat Cümleciği)</h3>
-                <p class="mb-4 text-gray-700">Bir ismi veya zamiri niteler. "Hangi?" sorusuna cevap verir. Genellikle `who`, `which`, `that`, `whose`, `where` ile başlar.</p>
-                <p class="p-3 bg-gray-100 rounded-md">Örnek: The man <em class="sub-clause">who called you</em> is my teacher.<br>(Seni arayan adam benim öğretmenim.)</p>
-            </div>
+    <section class="section" id="yol">
+      <div class="section-heading">
+        <span class="kicker">Öğrenme yolu</span>
+        <h2>Beş hamlede cümleyi görünür kıl</h2>
+        <p>Önce biçimi fark et, sonra işlevi adlandır. Kuralı en sona saklamıyoruz; ama onu tek başına da sahneye bırakmıyoruz.</p>
+      </div>
+      <div class="path-grid">
+        <article class="path-card" data-step="1"><span class="path-icon">V</span><h3>Yüklemleri bul</h3><p>Çekimli fiiller, cümleciklerin motorudur. Önce kaç motor çalışıyor, onu say.</p></article>
+        <article class="path-card" data-step="2"><span class="path-icon">/</span><h3>Sınırları çiz</h3><p>Bağlayıcıları ve her yüklemin öznesini kullanarak cümleyi anlam bloklarına ayır.</p></article>
+        <article class="path-card" data-step="3"><span class="path-icon">ƒ</span><h3>İşlevi sor</h3><p>Blok isim mi oluyor, bir ismi mi niteliyor, yoksa koşul/zaman/neden mi ekliyor?</p></article>
+        <article class="path-card" data-step="4"><span class="path-icon">↔</span><h3>Anlamı doğrula</h3><p>Türkçe karşılığında cümlecikler arasındaki ilişkinin korunup korunmadığını denetle.</p></article>
+        <article class="path-card" data-step="5"><span class="path-icon">⟳</span><h3>Karışık tekrar</h3><p>Türler karışınca gerçek öğrenme görünür olur. Yanlışlar otomatik tekrar kuyruğuna girer.</p></article>
+      </div>
+    </section>
 
-            <div class="card">
-                <h3 class="font-semibold text-xl mb-2">4.2. Adverb Clause (Zarf Cümleciği)</h3>
-                <p class="mb-4 text-gray-700">Bir fiili, sıfatı veya başka bir zarfı niteler. "Ne zaman?", "Neden?", "Nasıl?", "Hangi şartla?" gibi sorulara cevap verir. Genellikle `when`, `because`, `if`, `although`, `since` gibi bağlaçlarla başlar.</p>
-                <p class="p-3 bg-gray-100 rounded-md">Örnek: She didn't go to school <em class="sub-clause">because she was ill.</em><br>(Hastaydı çünkü okula gitmedi.)</p>
-            </div>
+    <section class="section" id="kavramlar">
+      <div class="section-heading">
+        <span class="kicker">Kavram haritası</span>
+        <h2>Adı değil, cümledeki görevi belirleyici</h2>
+        <p>Bir cümlecik kendi içinde özne ve yüklem taşıyabilir; türünü ise büyük cümlede üstlendiği görev belirler.</p>
+      </div>
+      <div class="concept-layout">
+        <div class="concept-menu" role="tablist" aria-label="Cümlecik türleri">
+          <button class="concept-tab" role="tab" aria-selected="true" data-concept="anatomy"><span><strong>Cümle anatomisi</strong><span>Özne · yüklem · tamamlayıcı</span></span><b>01</b></button>
+          <button class="concept-tab" role="tab" aria-selected="false" data-concept="noun"><span><strong>Noun clause</strong><span>İsim gibi görev yapar</span></span><b>02</b></button>
+          <button class="concept-tab" role="tab" aria-selected="false" data-concept="adjective"><span><strong>Adjective clause</strong><span>Bir ismi niteler</span></span><b>03</b></button>
+          <button class="concept-tab" role="tab" aria-selected="false" data-concept="adverb"><span><strong>Adverb clause</strong><span>İlişki ve koşul ekler</span></span><b>04</b></button>
+        </div>
+        <article class="concept-panel" id="conceptPanel" aria-live="polite"></article>
+      </div>
+    </section>
 
-            <div class="card">
-                <h3 class="font-semibold text-xl mb-2">4.3. Noun Clause (İsim Cümleciği)</h3>
-                <p class="mb-4 text-gray-700">Cümle içinde tek bir isim gibi davranır. Cümlenin öznesi, nesnesi veya tümleci olabilir. Genellikle `that`, `what`, `whether`, `if`, `why` gibi kelimelerle başlar.</p>
-                <p class="p-3 bg-gray-100 rounded-md">Örnek: I know <em class="sub-clause">that he is honest.</em><br>(Onun dürüst olduğunu biliyorum.)</p>
-            </div>
-        </section>
+    <section class="section" id="laboratuvar">
+      <div class="section-heading">
+        <span class="kicker">Rehberli uygulama</span>
+        <h2>Çözüm Laboratuvarı</h2>
+        <p>Aynı cümleyi üç mercekten incele. Her adım, bir sonrakinin ipucunu üretir; fal bakmıyoruz, sözdizimi bakıyoruz.</p>
+      </div>
+      <div class="lab-shell">
+        <div class="lab-top">
+          <div class="lab-steps" aria-label="Uygulama adımları"><span class="step-dot active">1</span><span class="step-dot">2</span><span class="step-dot">3</span></div>
+          <span class="lab-count" id="labCount">Cümle 1 / 6</span>
+        </div>
+        <div class="lab-content">
+          <span class="lab-label" id="labLabel">1. adım · yüklemleri say</span>
+          <h3 class="lab-prompt" id="labPrompt"></h3>
+          <div class="lab-sentence" id="labSentence"></div>
+          <div class="options" id="labOptions"></div>
+          <div class="feedback" id="labFeedback" aria-live="polite"></div>
+          <div class="lab-actions">
+            <button class="btn btn-secondary btn-small" id="hintBtn" type="button">İpucu göster</button>
+            <button class="btn btn-primary btn-small" id="labNextBtn" type="button" disabled>Sonraki adım →</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <!-- GÜNCELLENMİŞ BÖLÜM: BİLGİNİ TEST ET -->
-        <section id="quiz-section" class="mb-12">
-            <h2 class="text-3xl font-bold mb-6 border-l-4 border-yellow-500 pl-4">Bölüm 5: Bilgini Test Et</h2>
-            <div class="card">
-                <p class="text-center text-gray-700 mb-4">Aşağıdaki cümlede vurgulanan yan cümlenin türü nedir? Doğru cevabı seçin.</p>
-                <button id="newExampleBtn" class="w-full bg-yellow-500 text-white font-semibold py-2 px-4 rounded-md hover:bg-yellow-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500 flex items-center justify-center mb-4">
-                    Yeni Örnek Getir
-                </button>
-                <div id="quizLoader" class="hidden mx-auto loader"></div>
-                <div id="quiz-area" class="hidden">
-                    <p id="quizSentence" class="text-xl text-center p-4 bg-gray-100 rounded-md mb-4"></p>
-                    <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <!-- Butonlar JavaScript ile oluşturulacak -->
-                    </div>
-                </div>
-                <div id="quizFeedback" class="mt-4"></div>
-            </div>
-        </section>
+    <section class="section" id="test">
+      <div class="section-heading">
+        <span class="kicker">8 bölüm · 64 özgün soru</span>
+        <h2>Bölümlere Ayrılmış Soru Bankası</h2>
+        <p>Her öğretilen kazanımın kendi soru bölümü var. İstersen tek bir konuyu çalış, istersen bütün konuları karıştır; sistem yanlışları ayrı bir tekrar kuyruğunda toplar.</p>
+      </div>
+      <div class="practice-controls">
+        <div class="segmented" aria-label="Zorluk düzeyi">
+          <button class="segment active" data-level="all">Tüm düzeyler</button>
+          <button class="segment" data-level="starter">Başlangıç</button>
+          <button class="segment" data-level="exam">Sınav</button>
+        </div>
+        <button class="btn btn-secondary btn-small" id="reviewWrongBtn" type="button">Yanlışları çalış</button>
+      </div>
+      <div class="quiz-grid">
+        <aside class="mastery-card">
+          <h3>Soru bankası bölümleri</h3>
+          <div class="bank-list" id="bankCategories"></div>
+          <p class="bank-note">Yüzde, o bölümde şimdiye kadar verdiğin doğru cevap oranını gösterir.</p>
+          <details>
+            <summary>Çözüm kontrol listesi</summary>
+            <ul class="checklist">
+              <li><span class="check">1</span><span>Kaç çekimli fiil var?</span></li>
+              <li><span class="check">2</span><span>Her fiilin öznesi nerede?</span></li>
+              <li><span class="check">3</span><span>Bağlayıcı hangi ilişkiyi kuruyor?</span></li>
+              <li><span class="check">4</span><span>Cümlecik büyük yapıda ne görev yapıyor?</span></li>
+            </ul>
+          </details>
+        </aside>
+        <div class="quiz-card" id="quizCard" aria-live="polite"></div>
+      </div>
+    </section>
 
-        <!-- BÖLÜM 6: YAPAY ZEKA İLE CÜMLE ANALİZİ -->
-        <section id="ai-analyzer">
-            <h2 class="text-3xl font-bold mb-6 border-l-4 border-indigo-500 pl-4">✨ Bölüm 6: Yapay Zeka ile Cümle Analizi</h2>
-            <div class="card">
-                <p class="text-center text-gray-700 mb-4">Aşağıdaki kutuya bir İngilizce cümle yazın ve Gemini'nin bu cümleyi ana ve yan cümleciklerine nasıl ayırdığını, türlerini nasıl belirlediğini anında görün.</p>
-                <textarea id="sentenceInput" class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" rows="3" placeholder="Örn: The student who studies hard will pass the exam if he is not too nervous."></textarea>
-                <button id="analyzeBtn" class="mt-4 w-full bg-indigo-600 text-white font-semibold py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 flex items-center justify-center">
-                    Cümleyi Analiz Et
-                </button>
-                <div id="aiLoader" class="hidden mx-auto mt-4 loader"></div>
-                <div id="analysisResult" class="mt-6"></div>
-            </div>
-        </section>
+    <section class="section" id="ai-analyzer">
+      <div class="section-heading">
+        <span class="kicker">Gemini destekli · güvenli sunucu bağlantısı</span>
+        <h2>Kendi Cümleni Çözümle</h2>
+        <p>Bir İngilizce cümle yaz. Sistem çekimli yüklemleri, ana cümleyi, yan cümleleri ve bu yapıların işlevini dersin yöntemiyle adım adım açıklasın.</p>
+      </div>
+      <div class="ai-shell">
+        <div class="ai-input-card">
+          <label for="sentenceInput">İngilizce cümle</label>
+          <textarea id="sentenceInput" maxlength="500" placeholder="Örnek: The students who revise regularly perform better because they recognize patterns faster."></textarea>
+          <div class="input-meta"><span>Tek ve tamamlanmış bir cümle yaz.</span><span id="sentenceCount">0 / 500</span></div>
+          <button class="btn btn-coral" id="analyzeSentenceBtn" type="button">Cümleyi analiz et →</button>
+          <span class="sample-label">Hazır örnekler</span>
+          <div class="sample-list">
+            <button class="sample-btn" type="button" data-sentence="The article that explains the process is concise.">Adjective clause</button>
+            <button class="sample-btn" type="button" data-sentence="What the survey revealed surprised the research team.">Noun clause</button>
+            <button class="sample-btn" type="button" data-sentence="Although the instructions seemed simple, several students misread the final step.">Adverb clause</button>
+          </div>
+        </div>
+        <div class="ai-output-card" id="analysisOutput" aria-live="polite">
+          <div class="ai-empty">
+            <div><div class="ai-empty-mark">S·V</div><strong>Analiz burada görünecek.</strong><p>Önce yüklemler, sonra sınırlar, ardından işlev ve anlam.</p></div>
+          </div>
+        </div>
+      </div>
+      <p class="ai-disclaimer">Yapay zekâ yanıtları eğitim amaçlıdır ve zaman zaman hata yapabilir. Sonucu dersteki özne–yüklem ve işlev kontrolüyle doğrula.</p>
+    </section>
 
-    </div>
+    <section class="section" id="aktarim">
+      <div class="section-heading">
+        <span class="kicker">Sınava aktarım</span>
+        <h2>Bilgiyi test tekniğine dönüştür</h2>
+        <p>Cümlecik türünü bulmak hedefin sonu değil. Asıl kazanç; uzun cümlede ana yargıyı, niteleme alanını ve mantıksal ilişkiyi hızlı görmektir.</p>
+      </div>
+      <div class="transfer-grid">
+        <article class="transfer-card">
+          <span class="paper-tag">Okuma & çeviri</span>
+          <h3>Önce iskelet, sonra ayrıntı</h3>
+          <p>Ana özne ile ana yüklemi eşleştir; aradaki niteleme bloklarını geçici olarak paranteze al. Ardından bu blokları doğru isme geri bağla.</p>
+          <ul class="checklist">
+            <li><span class="check">✓</span><span>Ana yargıyı tek cümleyle söyle</span></li>
+            <li><span class="check">✓</span><span>Bağlaç ilişkisinin çeviride korunduğunu denetle</span></li>
+          </ul>
+        </article>
+        <article class="transfer-card">
+          <span class="paper-tag">Soru çözümü</span>
+          <h3>Yapı eleme sağlar; anlam doğrular</h3>
+          <p>Dil bilgisi uyumsuz seçenekleri azaltabilir. Son kararı bağlam, anlam ve mantıksal ilişki verir. Tek bir sinyal sözcüğü otomatik cevap değildir.</p>
+          <ul class="checklist">
+            <li><span class="check">✓</span><span>Boşluğun cümledeki görevini belirle</span></li>
+            <li><span class="check">✓</span><span>Kalan seçenekleri anlam içinde yeniden oku</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
-    <script>
-        // --- QUIZ BÖLÜMÜ SCRIPT ---
-        const newExampleBtn = document.getElementById('newExampleBtn');
-        const quizLoader = document.getElementById('quizLoader');
-        const quizArea = document.getElementById('quiz-area');
-        const quizSentence = document.getElementById('quizSentence');
-        const quizOptions = document.getElementById('quizOptions');
-        const quizFeedback = document.getElementById('quizFeedback');
-        let quizData = {};
+    <section class="final-cta">
+      <div><h2>Soru bankasında yeni bir bölüm aç.</h2><p>Sekiz soruluk kısa oturum, açıklamalı geri bildirim ve yanlışlara ikinci raund.</p></div>
+      <a class="btn btn-coral" href="#test" id="ctaQuiz">Karma test başlat →</a>
+    </section>
 
-        newExampleBtn.addEventListener('click', generateQuizSentence);
+    <footer><span>Cümle Lab · Veriler yalnızca bu tarayıcıda saklanır.</span><span>Harici API veya açık anahtar kullanılmaz.</span></footer>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-        async function generateQuizSentence() {
-            quizLoader.classList.remove('hidden');
-            quizArea.classList.add('hidden');
-            quizFeedback.innerHTML = '';
-            newExampleBtn.disabled = true;
+  <script>
+    const concepts = {
+      anatomy: {
+        tag: "Temel mercek",
+        title: "Her yüklem yeni bir yapı ihtimalidir.",
+        copy: "Özne ve çekimli fiil eşleşmelerini bulmadan cümlecik etiketine atlama. Önce cümlenin iskeletini çıkar.",
+        example: "The evidence <u>suggests</u> that the policy <u>works</u>.",
+        rules: [["1 · Fiil", "Çekimli yüklemleri işaretle"], ["2 · Özne", "Her yüklemi öznesiyle eşleştir"], ["3 · Blok", "Bağlayıcıyla sınırı doğrula"]]
+      },
+      noun: {
+        tag: "İsim işlevi",
+        title: "Bir şeyin kendisini anlatır.",
+        copy: "Noun clause; özne, nesne veya tamamlayıcı konumunda bir isim öbeğinin yapabileceği işi üstlenir.",
+        example: "We know <mark>why the results changed</mark>.",
+        rules: [["Sor", "Ne biliyoruz?"], ["Yerine koy", "it / something"], ["Sinyaller", "that, whether, wh-"]]
+      },
+      adjective: {
+        tag: "Niteleme işlevi",
+        title: "Bir isme bilgi ekler.",
+        copy: "Adjective clause, hemen önceki ya da açıkça gönderme yaptığı ismi sınırlar veya açıklar.",
+        example: "The device <mark>that measures air quality</mark> is portable.",
+        rules: [["Sor", "Hangi cihaz?"], ["Bağla", "Niteliği doğru isme bağla"], ["Sinyaller", "who, which, that, whose"]]
+      },
+      adverb: {
+        tag: "İlişki işlevi",
+        title: "Eyleme koşul, zaman veya neden ekler.",
+        copy: "Adverb clause; ana yargının ne zaman, neden, hangi koşulda ya da hangi karşıtlığa rağmen geçerli olduğunu gösterir.",
+        example: "<mark>Although the sample was small</mark>, the pattern was clear.",
+        rules: [["Sor", "Ne zaman / neden / hangi koşulda?"], ["Taşı", "Çoğu zaman başa veya sona gelebilir"], ["Sinyaller", "because, if, when, although"]]
+      }
+    };
 
-            const prompt = `Create a complex English sentence with one clear subordinate clause. Your response must be a single, valid JSON object with these keys: "full_sentence", "highlighted_clause", "correct_answer" (must be one of "Adjective Clause", "Adverb Clause", or "Noun Clause"), and "explanation_tr" (a brief explanation in Turkish).`;
-            const generationConfig = {
-                responseMimeType: "application/json",
-                responseSchema: {
-                    type: "OBJECT",
-                    properties: {
-                        "full_sentence": { "type": "STRING" },
-                        "highlighted_clause": { "type": "STRING" },
-                        "correct_answer": { "type": "STRING" },
-                        "explanation_tr": { "type": "STRING" }
-                    },
-                    required: ["full_sentence", "highlighted_clause", "correct_answer", "explanation_tr"]
-                }
-            };
+    const labItems = [
+      {
+        sentence: "Researchers who examine language carefully often detect hidden patterns.",
+        verbCount: "2",
+        split: "Researchers / who examine language carefully / often detect hidden patterns.",
+        type: "Adjective clause",
+        hint: ["Çekimli fiilleri ara; -ing biçimlerine otomatik olarak yüklem deme.", "‘Who’ ile başlayan bölümün hangi isme bağlandığını sor.", "Bu bölüm ‘researchers’ ismini seçip açıklıyor."],
+        why: ["‘examine’ ve ‘detect’ çekimli fiillerdir.", "‘who examine language carefully’ ayrı bir özne-yüklem yapısıdır.", "Bölüm ‘researchers’ ismini nitelediği için adjective clause'tur."]
+      },
+      {
+        sentence: "What the survey revealed surprised the research team.",
+        verbCount: "2",
+        split: "What the survey revealed / surprised the research team.",
+        type: "Noun clause",
+        hint: ["‘Revealed’ ve ‘surprised’ sözcüklerinin ikisi de çekimli mi?", "‘Surprised’ yükleminin öznesinin tamamını bul.", "Vurgulanan bölüm cümlenin öznesi olarak çalışıyor."],
+        why: ["İki çekimli yüklem vardır: ‘revealed’ ve ‘surprised’.", "İlk blok bütünüyle ana yüklemin öznesidir.", "Özne konumunda isim gibi çalıştığı için noun clause'tur."]
+      },
+      {
+        sentence: "Although the instructions seemed simple, several students misread the final step.",
+        verbCount: "2",
+        split: "Although the instructions seemed simple / several students misread the final step.",
+        type: "Adverb clause",
+        hint: ["‘Seemed’ ve ‘misread’ ayrı yargılar kuruyor.", "Virgül, burada iki anlam bloğu arasındaki sınırı destekliyor.", "‘Although’ ana yargıya karşıtlık ilişkisi ekler."],
+        why: ["İki çekimli yüklem vardır: ‘seemed’ ve ‘misread’.", "‘Although’ ile başlayan blok virgülde tamamlanır.", "Ana yargıya karşıtlık eklediği için adverb clause'tur."]
+      },
+      {
+        sentence: "The method that the team adopted reduces unnecessary repetition.",
+        verbCount: "2",
+        split: "The method / that the team adopted / reduces unnecessary repetition.",
+        type: "Adjective clause",
+        hint: ["Ana yüklem ile yan cümlecik yüklemini ayır.", "‘That’ bölümünün önündeki isme dön.", "Hangi yöntem? sorusunu cevaplıyor."],
+        why: ["‘Adopted’ ve ‘reduces’ iki çekimli yüklemdir.", "‘That the team adopted’ araya giren bir niteleme bloğudur.", "‘Method’ ismini nitelediği için adjective clause'tur."]
+      },
+      {
+        sentence: "The teacher asked whether the class needed another example.",
+        verbCount: "2",
+        split: "The teacher asked / whether the class needed another example.",
+        type: "Noun clause",
+        hint: ["‘Asked’ ve ‘needed’ yüklemlerini bul.", "‘Whether’ sonrasındaki bölüm ‘asked’ fiilini tamamlıyor.", "Öğretmen neyi sordu?"],
+        why: ["‘Asked’ ve ‘needed’ çekimli yüklemlerdir.", "İkinci blok ‘asked’ fiilinin içeriğini verir.", "Nesne konumunda isim gibi çalıştığı için noun clause'tur."]
+      },
+      {
+        sentence: "If readers identify the main verb first, long sentences become less intimidating.",
+        verbCount: "2",
+        split: "If readers identify the main verb first / long sentences become less intimidating.",
+        type: "Adverb clause",
+        hint: ["İki blok da kendi özne-yüklem eşleşmesine sahip.", "‘If’ ile başlayan koşul bloğu virgülde biter.", "Ana yargının hangi koşulda geçerli olduğunu belirtiyor."],
+        why: ["‘Identify’ ve ‘become’ iki çekimli yüklemdir.", "Koşul bloğu ile ana yargı birbirinden ayrılır.", "Ana yargıya koşul eklediği için adverb clause'tur."]
+      }
+    ];
 
-            try {
-                quizData = await callGemini(prompt, generationConfig);
-                const highlightedSentence = quizData.full_sentence.replace(quizData.highlighted_clause, `<span class="highlight">${quizData.highlighted_clause}</span>`);
-                quizSentence.innerHTML = highlightedSentence;
-                
-                quizOptions.innerHTML = '';
-                const options = ["Adjective Clause", "Adverb Clause", "Noun Clause"];
-                options.forEach(opt => {
-                    const button = document.createElement('button');
-                    button.textContent = opt.replace(" Clause", " Cümleciği");
-                    button.className = 'p-3 bg-gray-100 text-gray-800 font-semibold rounded-md hover:bg-gray-200';
-                    button.dataset.answer = opt;
-                    button.addEventListener('click', checkQuizAnswer);
-                    quizOptions.appendChild(button);
-                });
+    const bankSections = [
+      { id:"mixed", label:"Karma tekrar", icon:"∞", description:"Bütün kazanımlar" },
+      { id:"fundamentals", label:"Temel kavramlar", icon:"01", description:"Sentence ve clause" },
+      { id:"main", label:"Ana cümle", icon:"02", description:"Temel yargı" },
+      { id:"subordinate", label:"Yan cümle", icon:"03", description:"Bağımlı yapı" },
+      { id:"anatomy", label:"Cümle anatomisi", icon:"04", description:"Yüklem ve sınır" },
+      { id:"noun", label:"Noun clause", icon:"05", description:"İsim işlevi" },
+      { id:"adjective", label:"Adjective clause", icon:"06", description:"Niteleme işlevi" },
+      { id:"adverb", label:"Adverb clause", icon:"07", description:"Anlam ilişkisi" },
+      { id:"transfer", label:"YDS’ye aktarım", icon:"08", description:"Okuma ve çeviri" }
+    ];
 
-                quizArea.classList.remove('hidden');
-            } catch (error) {
-                quizSentence.textContent = "Örnek oluşturulamadı, lütfen tekrar deneyin.";
-                quizArea.classList.remove('hidden');
-            } finally {
-                quizLoader.classList.add('hidden');
-                newExampleBtn.disabled = false;
-            }
-        }
+    const quizBank = [
+      { id:"f1", category:"fundamentals", level:"starter", prompt:"Aşağıdaki yapı hangisidir?", sentence:"The dog barks.", options:["Tam cümle (sentence)","Yan cümle","İsim öbeği"], answer:"Tam cümle (sentence)", explanation:"Özne ‘the dog’, çekimli fiil ‘barks’tır ve yapı tek başına tamamlanmış bir yargı verir." },
+      { id:"f2", category:"fundamentals", level:"starter", prompt:"Aşağıdaki yapı neden tek başına tam cümle değildir?", sentence:"...because the dog is hungry.", focus:"because the dog is hungry", options:["Bağımlılık bildiren because ile başladığı için","Hiç fiil içermediği için","Özne çoğul olmadığı için"], answer:"Bağımlılık bildiren because ile başladığı için", explanation:"Yapının öznesi ve fiili vardır; ancak ‘because’ onu açıklanması gereken bir nedene dönüştürür ve ana cümleye bağlar." },
+      { id:"f3", category:"fundamentals", level:"starter", prompt:"Bir clause için temel olarak hangi ilişki gerekir?", sentence:"Clause = ?", options:["Özne + çekimli fiil","Sıfat + isim","Edat + isim"], answer:"Özne + çekimli fiil", explanation:"Cümleciğin çekirdeği kendi özne–çekimli fiil ilişkisidir." },
+      { id:"f4", category:"fundamentals", level:"starter", prompt:"Bu cümlede kaç cümlecik vardır?", sentence:"The sun appeared after the clouds moved away.", options:["1","2","3"], answer:"2", explanation:"‘The sun appeared’ ve ‘the clouds moved away’ ayrı özne–yüklem ilişkileri kurar." },
+      { id:"f5", category:"fundamentals", level:"exam", prompt:"Bu yapı neden clause değildir?", sentence:"Walking across the quiet campus", options:["Çekimli fiili olmadığı için","İsim içermediği için","Çok kısa olduğu için"], answer:"Çekimli fiili olmadığı için", explanation:"‘Walking’ burada çekimli yüklem değil, -ing yapısıdır; kendi tamamlanmış özne–yüklem ilişkisi yoktur." },
+      { id:"f6", category:"fundamentals", level:"exam", prompt:"Aşağıdaki yapı için en doğru tanım hangisidir?", sentence:"The students smiled.", options:["Hem sentence hem independent clause","Yalnızca subordinate clause","Clause olmayan bir phrase"], answer:"Hem sentence hem independent clause", explanation:"Tek başına tamamlanmış bir cümledir ve başka bir cümle içinde ana cümle olarak da kullanılabilir." },
+      { id:"f7", category:"fundamentals", level:"exam", prompt:"Hangi seçenekte tek sentence içinde iki clause vardır?", sentence:"Doğru örneği seç.", options:["We stayed inside because the storm continued.","The very noisy classroom","Reading a difficult article"], answer:"We stayed inside because the storm continued.", explanation:"‘We stayed’ ve ‘the storm continued’ iki ayrı özne–yüklem ilişkisidir." },
+      { id:"f8", category:"fundamentals", level:"exam", prompt:"‘Under the old bridge’ yapısının türü nedir?", sentence:"under the old bridge", options:["Prepositional phrase","Independent clause","Complete sentence"], answer:"Prepositional phrase", explanation:"Edatla başlayan bu öbekte özne–çekimli fiil ilişkisi bulunmaz." },
 
-        function checkQuizAnswer(event) {
-            const userAnswer = event.target.dataset.answer;
-            const buttons = quizOptions.querySelectorAll('button');
-            buttons.forEach(btn => btn.disabled = true);
+      { id:"m1", category:"main", level:"starter", prompt:"Ana cümleyi seç.", sentence:"Although the task was long, the class completed it.", focus:"the class completed it", options:["the class completed it","Although the task was long","the task was long"], answer:"the class completed it", explanation:"Bu bölüm tek başına tamamlanmış yargıyı taşır; diğer bölüm karşıtlık ekler." },
+      { id:"m2", category:"main", level:"starter", prompt:"Bu cümlenin ana yargısı hangisidir?", sentence:"The book that I borrowed was helpful.", options:["The book was helpful.","I borrowed.","that I borrowed"], answer:"The book was helpful.", explanation:"‘That I borrowed’ kitabı niteler; temel yargı kitabın yararlı olmasıdır." },
+      { id:"m3", category:"main", level:"starter", prompt:"Ana cümleyi seç.", sentence:"We will begin when everyone is ready.", options:["We will begin","when everyone is ready","everyone is ready"], answer:"We will begin", explanation:"‘We will begin’ bağımsız yargıdır; ‘when’ bölümü bu eylemin zamanını belirtir." },
+      { id:"m4", category:"main", level:"starter", prompt:"Ana cümleyle ilgili hangi ifade doğrudur?", sentence:"Main clause", options:["Tek başına tamamlanmış bir cümle olabilir.","Her zaman cümlenin başında bulunur.","Mutlaka because ile başlar."], answer:"Tek başına tamamlanmış bir cümle olabilir.", explanation:"Ana cümleyi sıra veya tek bir bağlaç değil, bağımsız temel yargı olması belirler." },
+      { id:"m5", category:"main", level:"exam", prompt:"Ana cümleyi seç.", sentence:"The researchers who checked the figures reported an error.", options:["The researchers reported an error.","who checked the figures","checked the figures"], answer:"The researchers reported an error.", explanation:"Araya giren adjective clause çıkarıldığında ana iskelet görünür: researchers + reported." },
+      { id:"m6", category:"main", level:"exam", prompt:"Ana yüklem hangisidir?", sentence:"The proposal that the committee reviewed requires revision.", options:["requires","reviewed","that"], answer:"requires", explanation:"‘Reviewed’ yan cümleciğin yüklemidir; ana özne ‘the proposal’ ile eşleşen yüklem ‘requires’tır." },
+      { id:"m7", category:"main", level:"exam", prompt:"Ana cümle neden sonda olabilir?", sentence:"If the weather improves, we will continue the activity.", options:["Cümleciğin görevini konumu belirlemediği için","Virgülden sonrası daima ana cümle olduğu için","If ana cümle kurduğu için"], answer:"Cümleciğin görevini konumu belirlemediği için", explanation:"‘We will continue the activity’ temel yargıdır; ‘if’ bölümü başta olsa da yan cümledir." },
+      { id:"m8", category:"main", level:"exam", prompt:"Cümlenin ana iskeleti hangisidir?", sentence:"The method which our group developed saves considerable time.", options:["The method saves considerable time.","Our group developed.","which our group developed"], answer:"The method saves considerable time.", explanation:"Niteleme bloğu geçici olarak çıkarıldığında ana özne ve ana yüklem kolayca eşleşir." },
 
-            if (userAnswer === quizData.correct_answer) {
-                event.target.classList.remove('bg-gray-100', 'hover:bg-gray-200');
-                event.target.classList.add('bg-green-200', 'border', 'border-green-500');
-                quizFeedback.innerHTML = `<div class="p-3 bg-green-100 text-green-800 rounded-md text-center">🎉 Doğru! ${quizData.explanation_tr}</div>`;
-            } else {
-                event.target.classList.remove('bg-gray-100', 'hover:bg-gray-200');
-                event.target.classList.add('bg-red-200', 'border', 'border-red-500');
-                buttons.forEach(btn => {
-                    if (btn.dataset.answer === quizData.correct_answer) {
-                         btn.classList.add('bg-green-200', 'border', 'border-green-500');
-                    }
-                });
-                quizFeedback.innerHTML = `<div class="p-3 bg-red-100 text-red-800 rounded-md text-center">🤔 Yanlış. Doğru cevap <strong>${quizData.correct_answer.replace(" Clause", " Cümleciği")}</strong> olmalıydı. ${quizData.explanation_tr}</div>`;
-            }
-        }
+      { id:"s1", category:"subordinate", level:"starter", prompt:"Yan cümleyi seç.", sentence:"We stayed indoors because it was raining.", focus:"because it was raining", options:["because it was raining","We stayed indoors","stayed indoors"], answer:"because it was raining", explanation:"‘Because’ ile başlayan bölüm neden bildirir ve ana cümleye bağlıdır." },
+      { id:"s2", category:"subordinate", level:"starter", prompt:"Yan cümleyle ilgili hangi ifade doğrudur?", sentence:"Subordinate clause", options:["Kendi özne ve fiilini içerebilir fakat ana yapıya bağlıdır.","Hiçbir zaman fiil içermez.","Her zaman cümlenin sonunda bulunur."], answer:"Kendi özne ve fiilini içerebilir fakat ana yapıya bağlıdır.", explanation:"Yan cümle de clause olduğu için özne–yüklem ilişkisine sahiptir; bağımsız temel yargı değildir." },
+      { id:"s3", category:"subordinate", level:"starter", prompt:"Hangi bölüm tek başına eksik kalır?", sentence:"When the lesson ended, everyone left.", options:["When the lesson ended","everyone left","The lesson ended."], answer:"When the lesson ended", explanation:"‘When’ bölümü zaman ilişkisi kurar ve ‘ne oldu?’ sorusunun ana cevabını tek başına vermez." },
+      { id:"s4", category:"subordinate", level:"starter", prompt:"Yan cümle hangi konumda bulunuyor?", sentence:"The student who sits by the window asked a question.", focus:"who sits by the window", options:["Ana özne ile ana yüklem arasında","Cümlenin yalnızca sonunda","Cümleden tamamen ayrı"], answer:"Ana özne ile ana yüklem arasında", explanation:"Yan cümle ‘the student’ ismini niteler ve ana iskeletin arasına girer." },
+      { id:"s5", category:"subordinate", level:"exam", prompt:"Altı çizili bölümün bağımlı olmasını sağlayan unsur hangisidir?", sentence:"Although the evidence was limited, the conclusion was reasonable.", focus:"Although the evidence was limited", options:["Although ile karşıtlık ilişkisi kurması","İki isim içermesi","Geçmiş zaman kullanması"], answer:"Although ile karşıtlık ilişkisi kurması", explanation:"‘Although’ bölümü tek başına bırakıldığında beklenen ana yargı eksik kalır." },
+      { id:"s6", category:"subordinate", level:"exam", prompt:"Yan cümleyi doğru sınırlarıyla seç.", sentence:"The device that monitors temperature sends an alert.", options:["that monitors temperature","temperature sends an alert","The device that"], answer:"that monitors temperature", explanation:"Bu blok ‘that’ ile başlar, kendi yüklemi ‘monitors’ı içerir ve ‘device’ ismini niteler." },
+      { id:"s7", category:"subordinate", level:"exam", prompt:"Hangi seçenek yan cümle başlatabilir?", sentence:"Bağlayıcıyı seç.", options:["although","carefully","device"], answer:"although", explanation:"‘Although’ bir karşıtlık yan cümlesi başlatabilir; diğer seçenekler bağlayıcı değildir." },
+      { id:"s8", category:"subordinate", level:"exam", prompt:"Bu cümlede yan cümle ana yapıya ne ekler?", sentence:"The team paused after the final speaker finished.", focus:"after the final speaker finished", options:["Zaman bilgisi","Ana özne","Doğrudan nesne"], answer:"Zaman bilgisi", explanation:"‘After’ ile başlayan yan cümle duraklama eyleminin zamanını açıklar." },
 
+      { id:"x1", category:"anatomy", level:"starter", prompt:"Kaç çekimli yüklem vardır?", sentence:"The scientist who leads the project presents the results.", options:["1","2","3"], answer:"2", explanation:"‘Leads’ yan cümleciğin, ‘presents’ ana cümlenin çekimli yüklemidir." },
+      { id:"x2", category:"anatomy", level:"starter", prompt:"Kaç çekimli yüklem vardır?", sentence:"Students reading quietly completed the task.", options:["1","2","3"], answer:"1", explanation:"‘Reading’ çekimli yüklem değildir; ana özneyle eşleşen tek çekimli yüklem ‘completed’dır." },
+      { id:"x3", category:"anatomy", level:"starter", prompt:"Cümlecik sınırını doğru gösteren seçenek hangisidir?", sentence:"When the timer stopped, the students submitted their answers.", options:["When the timer stopped / the students submitted their answers.","When / the timer stopped the students / submitted their answers.","When the timer / stopped the students submitted / their answers."], answer:"When the timer stopped / the students submitted their answers.", explanation:"İki blok da kendi özne–yüklem eşleşmesini korur: timer–stopped ve students–submitted." },
+      { id:"x4", category:"anatomy", level:"starter", prompt:"Ana özne hangisidir?", sentence:"The results of the recent experiment surprised the class.", options:["The results","the recent experiment","the class"], answer:"The results", explanation:"‘Of the recent experiment’ özneyi genişleten bir edat öbeğidir; çekirdek ana özne ‘the results’tır." },
+      { id:"x5", category:"anatomy", level:"exam", prompt:"Kaç çekimli yüklem grubu vardır?", sentence:"The plan may succeed if the schedule remains flexible.", options:["1","2","3"], answer:"2", explanation:"‘May succeed’ bir ana yüklem grubudur; ‘remains’ yan cümleciğin yüklemidir." },
+      { id:"x6", category:"anatomy", level:"exam", prompt:"Ana yüklemi seç.", sentence:"The reports that arrived yesterday contain useful data.", options:["contain","arrived","useful"], answer:"contain", explanation:"‘Arrived’ adjective clause içindedir; ana özne ‘the reports’ ile eşleşen yüklem ‘contain’dir." },
+      { id:"x7", category:"anatomy", level:"exam", prompt:"İki cümleciği ayırmak için en güvenilir ilk adım hangisidir?", sentence:"The teacher explained why the answer was incorrect.", options:["Çekimli yüklemleri ve öznelerini eşleştirmek","Yalnızca virgül aramak","En uzun kelimeyi bulmak"], answer:"Çekimli yüklemleri ve öznelerini eşleştirmek", explanation:"Noktalama yardımcı olabilir ama cümlecik sınırını asıl özne–yüklem ilişkileri doğrular." },
+      { id:"x8", category:"anatomy", level:"exam", prompt:"Bu cümlede kaç çekimli yüklem vardır?", sentence:"To understand the passage, readers should identify the main claim.", options:["1","2","3"], answer:"1", explanation:"‘To understand’ infinitive yapısıdır; çekimli yüklem grubu ‘should identify’dır." },
 
-        // --- ANALİZ BÖLÜMÜ SCRIPT ---
-        const sentenceInput = document.getElementById('sentenceInput');
-        const analyzeBtn = document.getElementById('analyzeBtn');
-        const aiLoader = document.getElementById('aiLoader');
-        const analysisResult = document.getElementById('analysisResult');
+      { id:"n1", category:"noun", level:"starter", prompt:"Vurgulanan bölümün türü nedir?", sentence:"I understand why the first option is misleading.", focus:"why the first option is misleading", options:["Noun clause","Adjective clause","Adverb clause"], answer:"Noun clause", explanation:"‘Understand’ fiilinin nesnesi olarak ‘neyi?’ sorusunu cevaplar." },
+      { id:"n2", category:"noun", level:"starter", prompt:"Noun clause hangi görevde kullanılmıştır?", sentence:"What she suggested changed our plan.", focus:"What she suggested", options:["Özne","Nesneyi niteleyen sıfat","Zaman zarfı"], answer:"Özne", explanation:"Bütün noun clause, ‘changed’ yükleminin öznesidir." },
+      { id:"n3", category:"noun", level:"starter", prompt:"Noun clause’u seç.", sentence:"The teacher asked whether the class was ready.", options:["whether the class was ready","The teacher","was ready"], answer:"whether the class was ready", explanation:"Bu bölüm ‘asked’ fiilinin içeriğini verir ve nesne görevindedir." },
+      { id:"n4", category:"noun", level:"starter", prompt:"Hangi sözcük kararsızlık/seçenek anlamıyla noun clause başlatır?", sentence:"We do not know ___ the meeting will continue.", options:["whether","although","which"], answer:"whether", explanation:"‘Whether’, bir durumun gerçekleşip gerçekleşmeyeceğini noun clause içinde ifade eder." },
+      { id:"n5", category:"noun", level:"exam", prompt:"Noun clause’un işlevini seç.", sentence:"The main problem is that the instructions are incomplete.", focus:"that the instructions are incomplete", options:["Özne tamamlayıcısı","Bir ismi niteleyen adjective clause","Koşul bildiren adverb clause"], answer:"Özne tamamlayıcısı", explanation:"‘Is’ bağlayıcı fiilinden sonra gelerek ‘the main problem’ın içeriğini açıklar." },
+      { id:"n6", category:"noun", level:"exam", prompt:"Vurgulanan bölüm neden noun clause’tur?", sentence:"How the system stores data remains unclear.", focus:"How the system stores data", options:["Cümlenin öznesi olduğu için","System ismini nitelediği için","Zaman ilişkisi kurduğu için"], answer:"Cümlenin öznesi olduğu için", explanation:"Bütün bölüm ‘remains’ yükleminin öznesi olarak isim gibi çalışır." },
+      { id:"n7", category:"noun", level:"exam", prompt:"Biçimsel özne ‘it’ sonrasında gerçek içeriği veren bölüm hangisidir?", sentence:"It is obvious that the two results differ.", options:["that the two results differ","It is obvious","the two results"], answer:"that the two results differ", explanation:"‘It’ biçimsel özne olarak yer tutar; asıl içerik that-clause ile verilir." },
+      { id:"n8", category:"noun", level:"exam", prompt:"Hangi test noun clause’u doğrulamaya yardım eder?", sentence:"We discovered why the file was missing.", focus:"why the file was missing", options:["Bölümün yerine ‘it/something’ koymak","Bölümü bir ismin önüne taşımak","Because ekleyip neden sormak"], answer:"Bölümün yerine ‘it/something’ koymak", explanation:"‘We discovered it’ yapısal olarak mümkündür; bu, bölümün isim/nesne işlevini gösterir." },
 
-        analyzeBtn.addEventListener('click', handleAnalysis);
+      { id:"a1", category:"adjective", level:"starter", prompt:"Vurgulanan bölümün türü nedir?", sentence:"The article that explains the process is concise.", focus:"that explains the process", options:["Adjective clause","Noun clause","Adverb clause"], answer:"Adjective clause", explanation:"‘Article’ ismini niteleyerek ‘hangi makale?’ sorusunu cevaplar." },
+      { id:"a2", category:"adjective", level:"starter", prompt:"Adjective clause hangi ismi niteliyor?", sentence:"Students who compare examples notice the contrast.", focus:"who compare examples", options:["Students","examples","contrast"], answer:"Students", explanation:"‘Who’ insan bildiren ‘students’ ismine geri döner." },
+      { id:"a3", category:"adjective", level:"starter", prompt:"Boşluğu hangi relative pronoun tamamlar?", sentence:"The device ___ measures air quality is portable.", options:["that","because","whether"], answer:"that", explanation:"Boşluktan sonraki yan cümle ‘device’ ismini niteler; ‘that’ uygun relative pronoun’dur." },
+      { id:"a4", category:"adjective", level:"starter", prompt:"Adjective clause’un temel görevi nedir?", sentence:"Adjective clause", options:["Bir isim veya zamiri nitelemek","Ana eylemin nedenini bildirmek","Fiilin nesnesi olmak"], answer:"Bir isim veya zamiri nitelemek", explanation:"Adjective clause, cümlede sıfat gibi çalışır." },
+      { id:"a5", category:"adjective", level:"exam", prompt:"Vurgulanan bölüm hangi isme bağlanır?", sentence:"The assumption on which the argument depends remains controversial.", focus:"on which the argument depends", options:["assumption","argument","depends"], answer:"assumption", explanation:"Relative clause, ‘the assumption’ hakkında ek bilgi verir; ‘on’ edatı ‘depends on’ yapısından gelir." },
+      { id:"a6", category:"adjective", level:"exam", prompt:"Aitlik ilişkisini kuran sözcük hangisidir?", sentence:"The framework whose limitations we discussed needs refinement.", focus:"whose limitations we discussed", options:["whose","which","when"], answer:"whose", explanation:"‘Whose’, limitations ile framework arasında aitlik ilişkisi kurar." },
+      { id:"a7", category:"adjective", level:"exam", prompt:"Ana iskeleti bulmak için hangi bölüm geçici olarak paranteze alınabilir?", sentence:"The method that our team developed saves time.", options:["that our team developed","The method","saves time"], answer:"that our team developed", explanation:"Adjective clause çıkarıldığında ‘The method saves time’ ana iskeleti görünür kalır." },
+      { id:"a8", category:"adjective", level:"exam", prompt:"Hangi soru vurgulanan bölümün işlevini doğrular?", sentence:"The period during which the data were collected was short.", focus:"during which the data were collected", options:["Hangi dönem?","Neden kısaydı?","Ne biliyoruz?"], answer:"Hangi dönem?", explanation:"Bölüm ‘the period’ ismini seçip nitelediği için adjective clause’tur." },
 
-        async function handleAnalysis() {
-            const sentence = sentenceInput.value.trim();
-            if (!sentence) {
-                analysisResult.innerHTML = '<p class="text-red-600 text-center">Lütfen analiz etmek için bir cümle girin.</p>';
-                return;
-            }
+      { id:"d1", category:"adverb", level:"starter", prompt:"Vurgulanan bölüm hangi ilişkiyi kurar?", sentence:"We reviewed the rule because the distinction was unclear.", focus:"because the distinction was unclear", options:["Neden","Zaman","Koşul"], answer:"Neden", explanation:"‘Because’ ana eylemin gerekçesini verir." },
+      { id:"d2", category:"adverb", level:"starter", prompt:"Vurgulanan bölümün türü nedir?", sentence:"When the bell rang, the discussion ended.", focus:"When the bell rang", options:["Adverb clause","Adjective clause","Noun clause"], answer:"Adverb clause", explanation:"Ana eylemin ne zaman gerçekleştiğini belirtir." },
+      { id:"d3", category:"adverb", level:"starter", prompt:"Koşul bildiren yan cümleyi seç.", sentence:"If the weather improves, we will continue.", options:["If the weather improves","we will continue","the weather"], answer:"If the weather improves", explanation:"‘If’ ana yargının gerçekleşmesi için gerekli koşulu kurar." },
+      { id:"d4", category:"adverb", level:"starter", prompt:"Karşıtlık bildiren bağlaç hangisidir?", sentence:"___ the task was difficult, the class completed it.", options:["Although","Because","When"], answer:"Although", explanation:"‘Although’, beklenen sonuca ters düşen bir karşıtlık ilişkisi kurar." },
+      { id:"d5", category:"adverb", level:"exam", prompt:"Vurgulanan bölüm hangi anlam ilişkisini kurar?", sentence:"Provided that the variables remain stable, the model should work.", focus:"Provided that the variables remain stable", options:["Koşul","Amaç","Sonuç"], answer:"Koşul", explanation:"‘Provided that’, ‘şu koşulla’ anlamı verir." },
+      { id:"d6", category:"adverb", level:"exam", prompt:"‘Since’ bu cümlede hangi anlamdadır?", sentence:"Since the sample is small, the findings are limited.", focus:"Since the sample is small", options:["Neden","-den beri","Niteleme"], answer:"Neden", explanation:"Bağlamda ‘since’ bir başlangıç zamanı değil, bulguların sınırlı olmasının gerekçesini verir." },
+      { id:"d7", category:"adverb", level:"exam", prompt:"Adverb clause’u taşısak temel ilişki değişir mi?", sentence:"The pattern became clear after we compared the results.", options:["Hayır; ‘After we compared the results, the pattern became clear’ aynı zaman ilişkisini korur.","Evet; taşınırsa noun clause olur.","Evet; ana ve yan cümle mutlaka yer değiştirir."], answer:"Hayır; ‘After we compared the results, the pattern became clear’ aynı zaman ilişkisini korur.", explanation:"Birçok adverb clause başta veya sonda bulunabilir; işlevini konumu değil kurduğu ilişki belirler." },
+      { id:"d8", category:"adverb", level:"exam", prompt:"Hangi soru vurgulanan bölümün işlevini doğrular?", sentence:"Even though the evidence appeared convincing, the reviewers asked for more data.", focus:"Even though the evidence appeared convincing", options:["Hangi karşıtlığa rağmen?","Hangi kanıt?","Neyi sordular?"], answer:"Hangi karşıtlığa rağmen?", explanation:"Bölüm, ana yargıya ödünleme/karşıtlık anlamı ekleyen adverb clause’tur." },
 
-            aiLoader.classList.remove('hidden');
-            analysisResult.innerHTML = '';
-            analyzeBtn.disabled = true;
+      { id:"t1", category:"transfer", level:"starter", prompt:"Cümlecikler arasındaki ilişkiyi en doğru koruyan çeviri hangisidir?", sentence:"Although it was raining, we went for a walk.", options:["Yağmur yağıyor olmasına rağmen yürüyüşe çıktık.","Yürüyüşe çıktığımız için yağmur yağdı.","Yağmur yağarsa yürüyüşe çıkarız."], answer:"Yağmur yağıyor olmasına rağmen yürüyüşe çıktık.", explanation:"‘Although’ karşıtlık/ödünleme bildirir; doğru çeviri bu ilişkiyi korur." },
+      { id:"t2", category:"transfer", level:"starter", prompt:"Cümlenin ana mesajı hangisidir?", sentence:"The students who revised regularly completed the assignment.", options:["Öğrenciler ödevi tamamladı.","Öğrenciler düzenli tekrar yaptı.","Ödev öğrencileri tamamladı."], answer:"Öğrenciler ödevi tamamladı.", explanation:"Ana iskelet ‘the students completed the assignment’dır; relative clause hangi öğrenciler olduğunu belirtir." },
+      { id:"t3", category:"transfer", level:"starter", prompt:"Uzun cümlede ilk uygulanacak strateji hangisidir?", sentence:"The report that the committee prepared clarifies the issue.", options:["Ana özne ve ana yüklemi eşleştirmek","Her kelimeyi tek tek çevirmek","Yalnızca son kelimeye bakmak"], answer:"Ana özne ve ana yüklemi eşleştirmek", explanation:"Önce ‘the report–clarifies’ iskeleti bulunursa aradaki niteleme bloğu doğru yere bağlanır." },
+      { id:"t4", category:"transfer", level:"starter", prompt:"Yapı bilgisi sınav sorusunda en sağlıklı nasıl kullanılır?", sentence:"Structure + meaning", options:["Uyumsuz seçenekleri azaltıp kalanları anlamla doğrulamak","Tek bir bağlacı görür görmez cevap vermek","Metni okumadan seçeneği işaretlemek"], answer:"Uyumsuz seçenekleri azaltıp kalanları anlamla doğrulamak", explanation:"Yapı eleme sağlar; doğru cevabı bağlam ve anlam kesinleştirir." },
+      { id:"t5", category:"transfer", level:"exam", prompt:"En doğru çeviriyi seç.", sentence:"The committee has not decided whether the proposal requires revision.", options:["Komite, teklifin gözden geçirilmesi gerekip gerekmediğine karar vermedi.","Komite teklif gözden geçirildiği için karar vermedi.","Teklif, komitenin kararını gözden geçirdi."], answer:"Komite, teklifin gözden geçirilmesi gerekip gerekmediğine karar vermedi.", explanation:"‘Whether’ iki olasılığı ‘-ip gerekmediği’ yapısıyla aktarır ve decide fiilinin içeriğini oluşturur." },
+      { id:"t6", category:"transfer", level:"exam", prompt:"Ana yargıya ulaşmak için hangi bölüm geçici olarak paranteze alınmalıdır?", sentence:"The policy, which several experts criticized, remained in effect.", options:["which several experts criticized","The policy","remained in effect"], answer:"which several experts criticized", explanation:"Araya giren relative clause çıkarıldığında ana yargı ‘The policy remained in effect’ olarak görünür." },
+      { id:"t7", category:"transfer", level:"exam", prompt:"Cümle başındaki yan cümleyi ana cümle sanmamak için neye bakmalıyız?", sentence:"Because the evidence was incomplete, the team delayed its decision.", options:["Bağlayıcıya ve her bölümün görevine","Yalnızca kelime sayısına","İlk büyük harfe"], answer:"Bağlayıcıya ve her bölümün görevine", explanation:"İlk bölüm neden bildirir; ana karar ‘the team delayed its decision’ bölümündedir." },
+      { id:"t8", category:"transfer", level:"exam", prompt:"Bu cümleyi okurken doğru çözüm sırası hangisidir?", sentence:"What the survey revealed surprised the researchers who designed it.", options:["Yüklemleri bul → sınırları çiz → işlevleri belirle → anlamı doğrula","Türkçeye kelime kelime çevir → ilk seçeneği işaretle","Sadece who sözcüğünü bul → cümleyi bitir"], answer:"Yüklemleri bul → sınırları çiz → işlevleri belirle → anlamı doğrula", explanation:"Cümlede noun clause özne, ana yüklem ve adjective clause birlikte bulunur; aşamalı çözümleme karışıklığı azaltır." }
+    ];
 
-            const prompt = `Analyze the following English sentence for a Turkish-speaking language learner. Identify the main clause and all subordinate clauses. For each subordinate clause, specify its type (Adjective Clause, Adverb Clause, or Noun Clause) and provide a brief explanation of its function in Turkish. Sentence: "${sentence}" Your response MUST be a single, valid JSON object. The JSON object must have these exact keys: "main_clause", "subordinate_clauses". Each object in subordinate_clauses must have: "clause", "type", "explanation_tr".`;
-            const generationConfig = {
-                responseMimeType: "application/json",
-                responseSchema: {
-                    type: "OBJECT",
-                    properties: {
-                        "main_clause": { "type": "STRING" },
-                        "subordinate_clauses": {
-                            "type": "ARRAY",
-                            "items": {
-                                "type": "OBJECT",
-                                "properties": {
-                                    "clause": { "type": "STRING" },
-                                    "type": { "type": "STRING" },
-                                    "explanation_tr": { "type": "STRING" }
-                                },
-                                "required": ["clause", "type", "explanation_tr"]
-                            }
-                        }
-                    },
-                    required: ["main_clause", "subordinate_clauses"]
-                }
-            };
+    const typeOptions = ["Noun clause", "Adjective clause", "Adverb clause"];
+    const storageKey = "cumle-lab-question-bank-v3";
+    const categoryIds = bankSections.filter(section => section.id !== "mixed").map(section => section.id);
+    const freshProgress = () => ({
+      sessions:0,
+      correct:0,
+      total:0,
+      wrong:[],
+      categories:Object.fromEntries(categoryIds.map(id => [id,{c:0,t:0}]))
+    });
+    let progress = loadProgress();
+    let labIndex = 0;
+    let labStep = 0;
+    let labAnswered = false;
+    let level = "all";
+    let activeCategory = "mixed";
+    let quiz = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let reviewOnly = false;
 
-            try {
-                const result = await callGemini(prompt, generationConfig);
-                displayResults(result);
-            } catch (error) {
-                console.error('Error during analysis:', error);
-                analysisResult.innerHTML = '<p class="text-red-600 text-center">Analiz sırasında bir hata oluştu. Lütfen cümlenizi kontrol edip tekrar deneyin.</p>';
-            } finally {
-                aiLoader.classList.add('hidden');
-                analyzeBtn.disabled = false;
-            }
-        }
+    function loadProgress(){
+      try {
+        const parsed = JSON.parse(localStorage.getItem(storageKey));
+        const base = freshProgress();
+        if(!parsed || !parsed.categories) return base;
+        return {
+          ...base,
+          ...parsed,
+          wrong:Array.isArray(parsed.wrong) ? parsed.wrong.filter(id => quizBank.some(q => q.id === id)) : [],
+          categories:Object.fromEntries(categoryIds.map(id => [id,{...base.categories[id],...(parsed.categories[id] || {})}]))
+        };
+      } catch { return freshProgress(); }
+    }
+    function saveProgress(){ localStorage.setItem(storageKey, JSON.stringify(progress)); updateDashboard(); }
+    function shuffle(arr){ return [...arr].sort(() => Math.random() - .5); }
+    function escapeRegExp(value){ return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+    function highlighted(item){ return item.focus ? item.sentence.replace(new RegExp(escapeRegExp(item.focus)), `<mark>${item.focus}</mark>`) : item.sentence; }
+    function labelType(type){ return ({"Noun clause":"Noun clause · isim işlevi", "Adjective clause":"Adjective clause · niteleme", "Adverb clause":"Adverb clause · ilişki"})[type]; }
+    function sectionById(id){ return bankSections.find(section => section.id === id) || bankSections[0]; }
+    function toast(message){
+      const el = document.getElementById("toast"); el.textContent = message; el.classList.add("show");
+      clearTimeout(toast.timer); toast.timer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
 
-        function displayResults(data) {
-            let html = `<h4 class="font-semibold text-lg mb-4">Analiz Sonuçları:</h4>`;
-            html += `<div class="mb-4"><p class="text-sm font-medium text-gray-500">Ana Cümle (Main Clause)</p><p class="p-3 bg-blue-50 border border-blue-200 rounded-md main-clause">${data.main_clause}</p></div>`;
-            if (data.subordinate_clauses && data.subordinate_clauses.length > 0) {
-                html += `<p class="text-sm font-medium text-gray-500">Yan Cümle(ler) (Subordinate Clause)</p>`;
-                data.subordinate_clauses.forEach(sc => {
-                    html += `<div class="mt-2 p-3 bg-rose-50 border border-rose-200 rounded-md"><p class="sub-clause">${sc.clause}</p><p class="mt-2 text-sm"><strong>Tür:</strong> ${sc.type}</p><p class="mt-1 text-sm"><strong>İşlevi:</strong> ${sc.explanation_tr}</p></div>`;
-                });
-            } else {
-                 html += `<p class="text-center text-gray-600 mt-4">Bu cümlede bir yan cümlecik bulunamadı. Bu basit bir cümledir.</p>`;
-            }
-            analysisResult.innerHTML = html;
-        }
+    function renderConcept(key="anatomy"){
+      const c = concepts[key];
+      document.getElementById("conceptPanel").innerHTML = `<span class="pill">${c.tag}</span><h3>${c.title}</h3><p>${c.copy}</p><div class="example-box"><div class="example-line">${c.example}</div></div><div class="rule-grid">${c.rules.map(r=>`<div class="rule"><b>${r[0]}</b><span>${r[1]}</span></div>`).join("")}</div>`;
+      document.querySelectorAll(".concept-tab").forEach(btn => btn.setAttribute("aria-selected", String(btn.dataset.concept === key)));
+    }
 
-        // --- ORTAK GEMINI API ÇAĞRISI ---
-        async function callGemini(prompt, generationConfig, retries = 3, delay = 1000) {
-            const apiKey = "AIzaSyAuFtUiTGRQPMPlOXfcLr_tO--VQwLZwZE";
-            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
-            const payload = { contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig };
+    function labQuestion(){
+      const item = labItems[labIndex];
+      const prompts = ["Bu cümlede kaç çekimli yüklem var?", "Cümlecik sınırını en doğru gösteren çözüm hangisi?", "Yan cümlecik büyük cümlede hangi görevi üstleniyor?"];
+      const labels = ["1. adım · yüklemleri say", "2. adım · sınırı çiz", "3. adım · işlevi adlandır"];
+      const correct = [item.verbCount, item.split, item.type][labStep];
+      const options = labStep === 0 ? ["1","2","3"] : labStep === 1 ? shuffle([
+        item.split,
+        item.sentence.replace(", ", " / "),
+        item.sentence.replace(/\s+(who|that|whether|although|if)\s+/i, " $1 / ")
+      ].filter((v,i,a)=>a.indexOf(v)===i)).slice(0,3) : typeOptions;
+      while(options.length < 3) options.push(`Alternatif ${options.length + 1}`);
+      document.getElementById("labLabel").textContent = labels[labStep];
+      document.getElementById("labPrompt").textContent = prompts[labStep];
+      document.getElementById("labSentence").textContent = item.sentence;
+      document.getElementById("labCount").textContent = `Cümle ${labIndex+1} / ${labItems.length}`;
+      document.getElementById("labFeedback").className = "feedback";
+      document.getElementById("labFeedback").textContent = "";
+      document.getElementById("labNextBtn").disabled = true;
+      document.getElementById("labNextBtn").textContent = labStep === 2 ? (labIndex === labItems.length-1 ? "Laboratuvarı bitir ✓" : "Yeni cümle →") : "Sonraki adım →";
+      document.querySelectorAll(".step-dot").forEach((d,i)=>{ d.classList.toggle("active", i===labStep); d.classList.toggle("done", i<labStep); });
+      const host = document.getElementById("labOptions"); host.innerHTML = "";
+      options.forEach(opt=>{
+        const b=document.createElement("button"); b.type="button"; b.className="option"; b.textContent = labStep===2 ? labelType(opt) : opt; b.dataset.value=opt;
+        b.addEventListener("click",()=>answerLab(b,opt,correct)); host.appendChild(b);
+      });
+      labAnswered=false;
+    }
 
-            for (let i = 0; i < retries; i++) {
-                try {
-                    const response = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
-                    const result = await response.json();
-                    if (result.candidates && result.candidates[0].content && result.candidates[0].content.parts[0]) {
-                        return JSON.parse(result.candidates[0].content.parts[0].text);
-                    } else { throw new Error('Invalid response structure from API'); }
-                } catch (error) {
-                    if (i === retries - 1) throw error;
-                    await new Promise(res => setTimeout(res, delay));
-                    delay *= 2;
-                }
-            }
-        }
-    </script>
+    function answerLab(button, value, correct){
+      if(labAnswered) return; labAnswered=true;
+      document.querySelectorAll("#labOptions .option").forEach(b=>{ b.disabled=true; if(b.dataset.value===correct) b.classList.add("correct"); });
+      const ok = value===correct; if(!ok) button.classList.add("wrong");
+      const f=document.getElementById("labFeedback"); f.className="feedback visible";
+      f.innerHTML=`<strong>${ok ? "Doğru akıl yürütme." : "Bir kez daha iskelete bakalım."}</strong>${labItems[labIndex].why[labStep]}`;
+      document.getElementById("labNextBtn").disabled=false;
+    }
+
+    function nextLab(){
+      if(!labAnswered) return;
+      if(labStep<2) labStep++; else if(labIndex<labItems.length-1){ labIndex++; labStep=0; } else { labIndex=0; labStep=0; toast("Laboratuvar tamamlandı. Şimdi karma test zamanı."); document.getElementById("test").scrollIntoView(); }
+      labQuestion();
+    }
+
+    function renderBankCategories(){
+      const host=document.getElementById("bankCategories");
+      host.innerHTML="";
+      bankSections.forEach(section=>{
+        const stats=section.id==="mixed" ? {c:progress.correct,t:progress.total} : progress.categories[section.id];
+        const pct=stats.t ? Math.round(stats.c/stats.t*100) : 0;
+        const count=section.id==="mixed" ? quizBank.length : quizBank.filter(q=>q.category===section.id).length;
+        const button=document.createElement("button");
+        button.type="button";
+        button.className=`bank-category${activeCategory===section.id ? " active" : ""}`;
+        button.dataset.category=section.id;
+        button.setAttribute("aria-pressed",String(activeCategory===section.id));
+        button.innerHTML=`<span class="bank-cat-top"><span>${section.icon} · ${section.label}</span><small>${stats.t ? `${pct}%` : `${count} soru`}</small></span><span class="bank-cat-track"><span style="width:${pct}%"></span></span>`;
+        button.addEventListener("click",()=>{ activeCategory=section.id; reviewOnly=false; startQuiz(false); });
+        host.appendChild(button);
+      });
+    }
+
+    function startQuiz(forceReview=false){
+      reviewOnly = forceReview;
+      let pool = forceReview
+        ? quizBank.filter(q=>progress.wrong.includes(q.id) && (level==="all" || q.level===level))
+        : quizBank.filter(q=>(activeCategory==="mixed" || q.category===activeCategory) && (level==="all" || q.level===level));
+      if(forceReview && !pool.length){
+        toast("Bu düzeyde tekrar bekleyen soru yok. Seçili bölüm açıldı.");
+        reviewOnly=false;
+        pool=quizBank.filter(q=>(activeCategory==="mixed" || q.category===activeCategory) && (level==="all" || q.level===level));
+      }
+      quiz=shuffle(pool).slice(0,Math.min(8,pool.length)); quizIndex=0; quizScore=0;
+      renderBankCategories();
+      renderQuiz();
+    }
+
+    function renderQuiz(){
+      const card=document.getElementById("quizCard");
+      if(!quiz.length){ card.innerHTML="<p>Bu düzeyde henüz soru bulunmuyor.</p>"; return; }
+      const q=quiz[quizIndex]; quizAnswered=false;
+      const category=sectionById(q.category);
+      card.innerHTML=`<div class="quiz-meta"><span>${reviewOnly ? "TEKRAR TURU" : category.label.toUpperCase()} · ${q.level==="exam" ? "SINAV" : "BAŞLANGIÇ"}</span><span>${quizIndex+1} / ${quiz.length}</span></div><div class="quiz-sentence">${highlighted(q)}</div><p><strong>${q.prompt}</strong></p><div class="quiz-options" id="quizOptions"></div><div class="feedback" id="quizFeedback"></div><div class="lab-actions"><span></span><button class="btn btn-primary btn-small" id="quizNext" disabled>${quizIndex===quiz.length-1 ? "Sonucu gör →" : "Sonraki soru →"}</button></div>`;
+      const host=document.getElementById("quizOptions");
+      q.options.forEach(opt=>{ const b=document.createElement("button"); b.className="option"; b.type="button"; b.textContent=opt; b.dataset.value=opt; b.addEventListener("click",()=>answerQuiz(b,opt)); host.appendChild(b); });
+      document.getElementById("quizNext").addEventListener("click",nextQuiz);
+    }
+
+    function answerQuiz(button, answer){
+      if(quizAnswered) return; quizAnswered=true;
+      const q=quiz[quizIndex], ok=answer===q.answer;
+      document.querySelectorAll("#quizOptions .option").forEach(b=>{ b.disabled=true; if(b.dataset.value===q.answer) b.classList.add("correct"); });
+      if(!ok) button.classList.add("wrong"); else quizScore++;
+      progress.total++; progress.categories[q.category].t++;
+      if(ok){
+        progress.correct++; progress.categories[q.category].c++; progress.wrong=progress.wrong.filter(id=>id!==q.id);
+      } else if(!progress.wrong.includes(q.id)) progress.wrong.push(q.id);
+      saveProgress();
+      const f=document.getElementById("quizFeedback"); f.className="feedback visible";
+      f.innerHTML=`<strong>${ok ? "Doğru." : `Doğru cevap: ${q.answer}`}</strong>${q.explanation}`;
+      document.getElementById("quizNext").disabled=false;
+    }
+
+    function nextQuiz(){
+      if(!quizAnswered) return;
+      if(quizIndex < quiz.length-1){ quizIndex++; renderQuiz(); }
+      else finishQuiz();
+    }
+
+    function finishQuiz(){
+      progress.sessions++; saveProgress();
+      const pct=Math.round((quizScore/quiz.length)*100);
+      document.getElementById("quizCard").innerHTML=`<div class="quiz-summary"><div class="score-ring" style="--score-angle:${pct*3.6}deg"><b>${pct}%</b></div><h3>${pct>=80 ? "Bu bölüm yerli yerine oturmuş." : pct>=60 ? "İskelet oluşuyor." : "Bir tekrar turu iyi gelir."}</h3><p>${quiz.length} soruda ${quizScore} doğru. ${progress.wrong.length ? `${progress.wrong.length} soru tekrar kuyruğunda.` : "Tekrar kuyruğu tertemiz."}</p><div class="hero-actions" style="justify-content:center"><button class="btn btn-primary" id="againBtn">Aynı bölümde yeni test</button>${progress.wrong.length ? '<button class="btn btn-secondary" id="summaryReview">Yanlışları çalış</button>' : ""}</div></div>`;
+      document.getElementById("againBtn").addEventListener("click",()=>startQuiz(false));
+      document.getElementById("summaryReview")?.addEventListener("click",()=>startQuiz(true));
+    }
+
+    function updateDashboard(){
+      document.getElementById("sessionsStat").textContent=progress.sessions;
+      document.getElementById("correctStat").textContent=progress.correct;
+      document.getElementById("reviewStat").textContent=progress.wrong.length;
+      document.getElementById("masteryStat").textContent=progress.total ? `${Math.round(progress.correct/progress.total*100)}%` : "—";
+      renderBankCategories();
+    }
+
+    function escapeHtml(value){
+      return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+      })[character]);
+    }
+
+    function renderAnalysis(analysis){
+      const verbs=analysis.finite_verbs?.length
+        ? analysis.finite_verbs.map(verb=>`<span class="verb-tag">${escapeHtml(verb)}</span>`).join("")
+        : '<span class="verb-tag">Belirlenemedi</span>';
+      const clauses=analysis.subordinate_clauses?.length
+        ? analysis.subordinate_clauses.map(item=>`<div class="clause-result"><b>${escapeHtml(item.clause)}</b><small>${escapeHtml(item.type)} · ${escapeHtml(item.function_tr)} · Sinyal: ${escapeHtml(item.signal)}</small></div>`).join("")
+        : '<p>Bu cümlede ayrı bir yan cümle belirlenmedi.</p>';
+      const steps=analysis.analysis_steps_tr?.length
+        ? `<ol class="analysis-steps">${analysis.analysis_steps_tr.map(step=>`<li>${escapeHtml(step)}</li>`).join("")}</ol>`
+        : '<p>Adım açıklaması oluşturulamadı.</p>';
+
+      document.getElementById("analysisOutput").innerHTML=`
+        <div class="analysis-heading"><h3>Çözümleme sonucu</h3><span class="ai-badge">Gemini analizi</span></div>
+        <div class="analysis-block"><b>1 · Çekimli yüklem grupları</b><div class="verb-tags">${verbs}</div></div>
+        <div class="analysis-block"><b>2 · Ana cümle</b><div>${escapeHtml(analysis.main_clause)}</div></div>
+        <div class="analysis-block"><b>3 · Yan cümleler ve işlevleri</b>${clauses}</div>
+        <div class="analysis-block"><b>4 · Adım adım düşünme</b>${steps}</div>
+        <div class="analysis-block"><b>Türkçe anlamı</b><div>${escapeHtml(analysis.translation_tr)}</div></div>
+        ${analysis.caution_tr ? `<div class="misconception"><strong>Dikkat:</strong> ${escapeHtml(analysis.caution_tr)}</div>` : ""}`;
+    }
+
+    async function analyzeSentence(){
+      const input=document.getElementById("sentenceInput");
+      const button=document.getElementById("analyzeSentenceBtn");
+      const output=document.getElementById("analysisOutput");
+      const sentence=input.value.trim();
+
+      if(sentence.length<3){
+        output.innerHTML='<div class="ai-status error">Lütfen analiz edilecek bir İngilizce cümle yazın.</div>';
+        input.focus();
+        return;
+      }
+
+      button.disabled=true;
+      button.textContent="Cümle çözümleniyor…";
+      output.innerHTML='<div class="ai-status">Yüklemler ve cümlecik sınırları inceleniyor…</div>';
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),25_000);
+
+      try{
+        const request=await fetch("/.netlify/functions/analyze-sentence",{
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({sentence}),
+          signal:controller.signal
+        });
+        const data=await request.json().catch(()=>({}));
+        if(!request.ok) throw new Error(data.error || "Analiz isteği başarısız oldu.");
+        if(!data.analysis) throw new Error("Analiz yanıtı eksik geldi.");
+        renderAnalysis(data.analysis);
+      }catch(error){
+        const message=error.name==="AbortError" ? "Analiz zaman aşımına uğradı. Lütfen tekrar deneyin." : error.message;
+        output.innerHTML=`<div class="ai-status error">${escapeHtml(message)}</div>`;
+      }finally{
+        clearTimeout(timeout);
+        button.disabled=false;
+        button.textContent="Cümleyi analiz et →";
+      }
+    }
+
+    document.querySelectorAll(".concept-tab").forEach(btn=>btn.addEventListener("click",()=>renderConcept(btn.dataset.concept)));
+    document.getElementById("hintBtn").addEventListener("click",()=>{
+      const f=document.getElementById("labFeedback"); f.className="feedback visible"; f.innerHTML=`<strong>İpucu</strong>${labItems[labIndex].hint[labStep]}`;
+    });
+    document.getElementById("labNextBtn").addEventListener("click",nextLab);
+    document.querySelectorAll(".segment").forEach(btn=>btn.addEventListener("click",()=>{
+      level=btn.dataset.level; document.querySelectorAll(".segment").forEach(b=>b.classList.toggle("active",b===btn)); startQuiz(false);
+    }));
+    document.getElementById("reviewWrongBtn").addEventListener("click",()=>startQuiz(true));
+    document.getElementById("ctaQuiz").addEventListener("click",()=>{ activeCategory="mixed"; startQuiz(false); });
+    document.getElementById("sentenceInput").addEventListener("input",event=>{
+      document.getElementById("sentenceCount").textContent=`${event.target.value.length} / 500`;
+    });
+    document.getElementById("sentenceInput").addEventListener("keydown",event=>{
+      if((event.ctrlKey || event.metaKey) && event.key==="Enter") analyzeSentence();
+    });
+    document.getElementById("analyzeSentenceBtn").addEventListener("click",analyzeSentence);
+    document.querySelectorAll(".sample-btn").forEach(button=>button.addEventListener("click",()=>{
+      const input=document.getElementById("sentenceInput");
+      input.value=button.dataset.sentence;
+      input.dispatchEvent(new Event("input"));
+      input.focus();
+    }));
+    document.getElementById("contrastBtn").addEventListener("click",()=>{
+      const active=document.body.classList.toggle("high-contrast");
+      document.getElementById("contrastBtn").setAttribute("aria-label", active ? "Yüksek karşıtlığı kapat" : "Yüksek karşıtlığı aç");
+    });
+
+    renderConcept();
+    labQuestion();
+    renderBankCategories();
+    startQuiz();
+    updateDashboard();
+  </script>
 </body>
 </html>

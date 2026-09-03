@@ -56,26 +56,29 @@
     }
     .nav {
       width: min(1180px, calc(100% - 2rem));
-      min-height: 72px;
+      min-height: 68px;
       margin: auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
     }
-    .brand { display: flex; align-items: center; gap: .72rem; text-decoration: none; font-weight: 850; letter-spacing: -.03em; }
+    .brand { flex: 0 0 auto; display: flex; align-items: center; gap: .72rem; border: 0; padding: 0; background: transparent; cursor: pointer; font-weight: 850; letter-spacing: -.03em; }
     .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 13px; background: var(--ink); color: #fff; font-size: .84rem; }
-    .nav-links { display: flex; align-items: center; gap: .35rem; }
-    .nav-links a { padding: .55rem .78rem; border-radius: 999px; color: var(--muted); text-decoration: none; font-weight: 700; font-size: .89rem; }
-    .nav-links a:hover { background: rgba(255,255,255,.72); color: var(--ink); }
+    .app-nav { display: flex; align-items: center; justify-content: center; gap: .28rem; }
+    .app-nav-btn { display: inline-flex; align-items: center; gap: .42rem; padding: .55rem .7rem; border: 1px solid transparent; border-radius: 12px; background: transparent; color: var(--muted); cursor: pointer; font-weight: 780; font-size: .84rem; white-space: nowrap; }
+    .app-nav-btn:hover { background: rgba(255,255,255,.72); color: var(--ink); }
+    .app-nav-btn.active { border-color: var(--line); background: var(--surface); color: var(--ink); box-shadow: 0 4px 14px rgba(33,48,40,.07); }
+    .nav-icon { color: var(--green); font-weight: 950; }
     .icon-btn { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.74); cursor: pointer; font-weight: 800; }
 
     main { width: min(1180px, calc(100% - 2rem)); margin: auto; }
-    .hero { padding: clamp(3.8rem, 8vw, 7.2rem) 0 3rem; display: grid; grid-template-columns: 1.14fr .86fr; gap: clamp(2rem, 7vw, 6rem); align-items: center; }
+    .app-ready [data-view-section]:not(.active-view) { display: none !important; }
+    .hero { padding: clamp(2.4rem, 5vw, 4.2rem) 0 2rem; display: grid; grid-template-columns: 1.12fr .88fr; gap: clamp(2rem, 5vw, 4.2rem); align-items: center; }
     .eyebrow { display: inline-flex; align-items: center; gap: .5rem; color: var(--green-dark); font-size: .78rem; font-weight: 850; text-transform: uppercase; letter-spacing: .13em; }
     .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--coral); }
     h1, h2, h3, p { margin-top: 0; }
-    h1 { margin: .85rem 0 1.25rem; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.25rem, 8vw, 6.55rem); line-height: .93; letter-spacing: -.055em; font-weight: 700; }
+    h1 { margin: .75rem 0 1rem; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3rem, 6vw, 5rem); line-height: .96; letter-spacing: -.05em; font-weight: 700; }
     h1 em { color: var(--green); font-style: italic; font-weight: 500; }
     .lead { max-width: 640px; color: var(--muted); font-size: clamp(1.02rem, 2vw, 1.25rem); }
     .hero-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
@@ -88,10 +91,10 @@
     .btn-small { padding: .66rem .86rem; font-size: .88rem; border-radius: 12px; }
     .btn:disabled { cursor: not-allowed; opacity: .55; transform: none; }
 
-    .sentence-card { position: relative; min-height: 385px; padding: 1.5rem; border: 1px solid var(--line); border-radius: 34px; background: var(--surface); box-shadow: var(--shadow); transform: rotate(1.2deg); overflow: hidden; }
+    .sentence-card { position: relative; min-height: 330px; padding: 1.5rem; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
     .sentence-card::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 42px, rgba(53,111,163,.085) 42px 43px); pointer-events: none; }
     .paper-tag { position: relative; display: inline-flex; padding: .4rem .65rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--muted); font-size: .74rem; font-weight: 800; }
-    .sentence-demo { position: relative; margin: 3.2rem .4rem 2.4rem; font-family: Georgia, serif; font-size: clamp(1.75rem, 3.3vw, 2.6rem); line-height: 1.25; letter-spacing: -.025em; }
+    .sentence-demo { position: relative; margin: 2.5rem .4rem 2rem; font-family: Georgia, serif; font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.3; letter-spacing: -.025em; }
     .subject-ink { text-decoration: underline 4px var(--blue); text-underline-offset: 8px; }
     .verb-ink { text-decoration: underline 4px var(--coral); text-underline-offset: 8px; }
     .clause-ink { background: var(--gold-soft); border-radius: 6px; padding: 0 .18em; }
@@ -99,14 +102,14 @@
     .legend-row { display: flex; align-items: center; gap: .55rem; color: var(--muted); font-size: .86rem; }
     .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
 
-    .dashboard { margin: 1rem 0 5.5rem; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255,255,255,.58); overflow: hidden; }
+    .dashboard { margin: .5rem 0 2.6rem; display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255,255,255,.58); overflow: hidden; }
     .stat { padding: 1.2rem 1.35rem; border-right: 1px solid var(--line); }
     .stat:last-child { border: 0; }
     .stat-label { color: var(--muted); font-size: .76rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
     .stat-value { display: block; margin-top: .18rem; font-family: Georgia, serif; font-size: 1.75rem; line-height: 1.1; }
 
     section { scroll-margin-top: 96px; }
-    .section { padding: 1.8rem 0 5.8rem; }
+    .section { padding: 2.6rem 0 3.8rem; }
     .section-heading { max-width: 740px; margin-bottom: 2rem; }
     .kicker { color: var(--coral); font-size: .77rem; font-weight: 900; text-transform: uppercase; letter-spacing: .12em; }
     h2 { margin: .45rem 0 .9rem; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.1rem, 5vw, 3.65rem); line-height: 1.04; letter-spacing: -.04em; }
@@ -282,7 +285,8 @@
     body.high-contrast { --paper: #fff; --surface: #fff; --surface-2: #e9e9e9; --ink: #050505; --muted: #3d3d3d; --line: #777; --green: #005b3b; --green-dark: #003b27; --coral: #b73717; --blue: #145c91; }
 
     @media (max-width: 900px) {
-      .nav-links a { display: none; }
+      .nav { padding: .55rem 0 .45rem; display: grid; grid-template-columns: 1fr auto; }
+      .app-nav { grid-column: 1 / -1; grid-row: 2; width: 100%; justify-content: flex-start; overflow-x: auto; scrollbar-width: thin; padding-bottom: .18rem; }
       .hero, .concept-layout, .quiz-grid, .ai-shell { grid-template-columns: 1fr; }
       .sentence-card { max-width: 650px; transform: none; }
       .path-grid { grid-template-columns: repeat(2, 1fr); }
@@ -293,8 +297,9 @@
     }
     @media (max-width: 620px) {
       main, .nav { width: min(100% - 1.15rem, 1180px); }
-      .hero { padding-top: 3rem; }
-      h1 { font-size: clamp(3rem, 17vw, 4.5rem); }
+      .hero { padding-top: 2.2rem; }
+      h1 { font-size: clamp(2.75rem, 14vw, 4rem); }
+      .app-nav-btn { padding: .5rem .62rem; }
       .path-grid, .transfer-grid, .options, .rule-grid, .foundation-strip, .clause-compare, .anatomy-notes { grid-template-columns: 1fr; }
       .path-card:last-child { grid-column: auto; }
       .clause-card + .clause-card { border-left: 0; border-top: 1px solid var(--line); }
@@ -313,28 +318,27 @@
   <a class="skip-link" href="#main">İçeriğe geç</a>
   <header class="topbar">
     <nav class="nav" aria-label="Ana menü">
-      <a class="brand" href="#top"><span class="brand-mark">S·V</span><span>Cümle Lab</span></a>
-      <div class="nav-links">
-        <a href="#temel-ayrim">Temel ayrım</a>
-        <a href="#yol">Yöntem</a>
-        <a href="#kavramlar">Kavramlar</a>
-        <a href="#laboratuvar">Laboratuvar</a>
-        <a href="#test">Karma test</a>
-        <a href="#ai-analyzer">AI analiz</a>
-        <button id="contrastBtn" class="icon-btn" type="button" aria-label="Yüksek karşıtlığı aç" title="Karşıtlık">Aa</button>
+      <button class="brand" type="button" data-view-target="home" aria-label="Ana sayfaya dön"><span class="brand-mark">S·V</span><span>Cümle Lab</span></button>
+      <div class="app-nav" role="tablist" aria-label="Çalışma bölümleri">
+        <button class="app-nav-btn active" type="button" role="tab" aria-selected="true" data-view-target="home"><span class="nav-icon">⌂</span><span>Ana Sayfa</span></button>
+        <button class="app-nav-btn" type="button" role="tab" aria-selected="false" data-view-target="learn"><span class="nav-icon">01</span><span>Öğren</span></button>
+        <button class="app-nav-btn" type="button" role="tab" aria-selected="false" data-view-target="practice"><span class="nav-icon">02</span><span>Uygula</span></button>
+        <button class="app-nav-btn" type="button" role="tab" aria-selected="false" data-view-target="bank"><span class="nav-icon">03</span><span>Soru Bankası</span></button>
+        <button class="app-nav-btn" type="button" role="tab" aria-selected="false" data-view-target="ai"><span class="nav-icon">AI</span><span>Analiz</span></button>
       </div>
+      <button id="contrastBtn" class="icon-btn" type="button" aria-label="Yüksek karşıtlığı aç" title="Karşıtlık">Aa</button>
     </nav>
   </header>
 
   <main id="main">
-    <section class="hero" id="top">
+    <section class="hero active-view" id="top" data-view-section="home">
       <div>
         <span class="eyebrow">YDS için cümle anatomisi</span>
         <h1>Fiili bul.<br>Sınırı çiz.<br><em>İşlevi tanı.</em></h1>
         <p class="lead">Ezberlenecek bir terimler duvarı değil; uzun İngilizce cümleleri parçalayarak anlamaya yarayan, kısa ve ölçülebilir bir çalışma rotası.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#laboratuvar">Çözümlemeye başla <span aria-hidden="true">→</span></a>
-          <a class="btn btn-secondary" href="#kavramlar">Önce kavramları gör</a>
+          <button class="btn btn-primary" type="button" data-go-view="practice">Çözümlemeye başla <span aria-hidden="true">→</span></button>
+          <button class="btn btn-secondary" type="button" data-go-view="learn">Önce kavramları gör</button>
         </div>
       </div>
       <aside class="sentence-card" aria-label="Örnek cümle çözümlemesi">
@@ -348,7 +352,7 @@
       </aside>
     </section>
 
-    <section class="section" id="temel-ayrim">
+    <section class="section" id="temel-ayrim" data-view-section="learn">
       <div class="section-heading">
         <span class="kicker">Başlangıç</span>
         <h2>Bölüm 1: Temel Kavramlar: Cümle ve Cümlecik</h2>
@@ -392,14 +396,14 @@
       </div>
     </section>
 
-    <section class="dashboard" aria-label="Öğrenme özeti">
+    <section class="dashboard active-view" data-view-section="home" aria-label="Öğrenme özeti">
       <div class="stat"><span class="stat-label">Tamamlanan oturum</span><strong class="stat-value" id="sessionsStat">0</strong></div>
       <div class="stat"><span class="stat-label">Toplam doğru</span><strong class="stat-value" id="correctStat">0</strong></div>
       <div class="stat"><span class="stat-label">Tekrar kuyruğu</span><strong class="stat-value" id="reviewStat">0</strong></div>
       <div class="stat"><span class="stat-label">Genel başarı</span><strong class="stat-value" id="masteryStat">—</strong></div>
     </section>
 
-    <section class="section" id="yol">
+    <section class="section active-view" id="yol" data-view-section="home">
       <div class="section-heading">
         <span class="kicker">Öğrenme yolu</span>
         <h2>Beş hamlede cümleyi görünür kıl</h2>
@@ -414,7 +418,7 @@
       </div>
     </section>
 
-    <section class="section" id="kavramlar">
+    <section class="section" id="kavramlar" data-view-section="learn">
       <div class="section-heading">
         <span class="kicker">Kavram haritası</span>
         <h2>Adı değil, cümledeki görevi belirleyici</h2>
@@ -431,7 +435,7 @@
       </div>
     </section>
 
-    <section class="section" id="laboratuvar">
+    <section class="section" id="laboratuvar" data-view-section="practice">
       <div class="section-heading">
         <span class="kicker">Rehberli uygulama</span>
         <h2>Çözüm Laboratuvarı</h2>
@@ -456,7 +460,7 @@
       </div>
     </section>
 
-    <section class="section" id="test">
+    <section class="section" id="test" data-view-section="bank">
       <div class="section-heading">
         <span class="kicker">8 bölüm · 64 özgün soru</span>
         <h2>Bölümlere Ayrılmış Soru Bankası</h2>
@@ -489,7 +493,7 @@
       </div>
     </section>
 
-    <section class="section" id="ai-analyzer">
+    <section class="section" id="ai-analyzer" data-view-section="ai">
       <div class="section-heading">
         <span class="kicker">Gemini destekli · güvenli sunucu bağlantısı</span>
         <h2>Kendi Cümleni Çözümle</h2>
@@ -517,7 +521,7 @@
       <p class="ai-disclaimer">Yapay zekâ yanıtları eğitim amaçlıdır ve zaman zaman hata yapabilir. Sonucu dersteki özne–yüklem ve işlev kontrolüyle doğrula.</p>
     </section>
 
-    <section class="section" id="aktarim">
+    <section class="section" id="aktarim" data-view-section="learn">
       <div class="section-heading">
         <span class="kicker">Sınava aktarım</span>
         <h2>Bilgiyi test tekniğine dönüştür</h2>
@@ -545,16 +549,53 @@
       </div>
     </section>
 
-    <section class="final-cta">
+    <section class="final-cta active-view" data-view-section="home">
       <div><h2>Soru bankasında yeni bir bölüm aç.</h2><p>Sekiz soruluk kısa oturum, açıklamalı geri bildirim ve yanlışlara ikinci raund.</p></div>
-      <a class="btn btn-coral" href="#test" id="ctaQuiz">Karma test başlat →</a>
+      <button class="btn btn-coral" type="button" id="ctaQuiz" data-go-view="bank">Karma test başlat →</button>
     </section>
 
-    <footer><span>Cümle Lab · Veriler yalnızca bu tarayıcıda saklanır.</span><span>Harici API veya açık anahtar kullanılmaz.</span></footer>
+    <footer><span>Cümle Lab · İlerleme yalnızca bu tarayıcıda saklanır.</span><span>AI anahtarı tarayıcıya gönderilmez.</span></footer>
   </main>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    const viewNames = {
+      home: "Ana Sayfa",
+      learn: "Öğren",
+      practice: "Uygula",
+      bank: "Soru Bankası",
+      ai: "AI Analiz"
+    };
+
+    function viewFromHash(){
+      const value = location.hash.replace("#", "");
+      const aliases = {
+        "temel-ayrim": "learn",
+        kavramlar: "learn",
+        aktarim: "learn",
+        laboratuvar: "practice",
+        test: "bank",
+        "ai-analyzer": "ai"
+      };
+      return viewNames[value] ? value : (aliases[value] || "home");
+    }
+
+    function switchView(requestedView, { updateHash = true, smooth = true } = {}){
+      const view = viewNames[requestedView] ? requestedView : "home";
+      document.querySelectorAll("[data-view-section]").forEach(section => {
+        section.classList.toggle("active-view", section.dataset.viewSection === view);
+      });
+      document.querySelectorAll(".app-nav-btn").forEach(button => {
+        const active = button.dataset.viewTarget === view;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-selected", String(active));
+      });
+      document.title = `${viewNames[view]} — Cümle Lab`;
+      if(updateHash) history.replaceState(null, "", `#${view}`);
+      const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: smooth && !reduceMotion ? "smooth" : "auto" });
+    }
+
     const concepts = {
       anatomy: {
         tag: "Temel mercek",
@@ -814,7 +855,7 @@
 
     function nextLab(){
       if(!labAnswered) return;
-      if(labStep<2) labStep++; else if(labIndex<labItems.length-1){ labIndex++; labStep=0; } else { labIndex=0; labStep=0; toast("Laboratuvar tamamlandı. Şimdi karma test zamanı."); document.getElementById("test").scrollIntoView(); }
+      if(labStep<2) labStep++; else if(labIndex<labItems.length-1){ labIndex++; labStep=0; } else { labIndex=0; labStep=0; toast("Laboratuvar tamamlandı. Şimdi karma test zamanı."); switchView("bank"); }
       labQuestion();
     }
 
@@ -965,6 +1006,9 @@
       }
     }
 
+    document.querySelectorAll("[data-view-target]").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.viewTarget)));
+    document.querySelectorAll("[data-go-view]").forEach(button=>button.addEventListener("click",()=>switchView(button.dataset.goView)));
+    window.addEventListener("hashchange",()=>switchView(viewFromHash(), { updateHash:false, smooth:false }));
     document.querySelectorAll(".concept-tab").forEach(btn=>btn.addEventListener("click",()=>renderConcept(btn.dataset.concept)));
     document.getElementById("hintBtn").addEventListener("click",()=>{
       const f=document.getElementById("labFeedback"); f.className="feedback visible"; f.innerHTML=`<strong>İpucu</strong>${labItems[labIndex].hint[labStep]}`;
@@ -993,6 +1037,8 @@
       document.getElementById("contrastBtn").setAttribute("aria-label", active ? "Yüksek karşıtlığı kapat" : "Yüksek karşıtlığı aç");
     });
 
+    document.body.classList.add("app-ready");
+    switchView(viewFromHash(), { updateHash:false, smooth:false });
     renderConcept();
     labQuestion();
     renderBankCategories();

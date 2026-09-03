@@ -1,6 +1,8 @@
 # Cümle Lab
 
-İngilizce cümle yapısını Türkçe açıklamalar, rehberli çözümleme ve karışık tekrar ile öğreten tek sayfalık bir web uygulaması.
+İngilizce cümle yapısını Türkçe açıklamalar, rehberli çözümleme ve karışık tekrar ile öğreten modüler bir web uygulaması.
+
+İçerik beş ayrı çalışma ekranında düzenlenmiştir: **Ana Sayfa**, **Öğren**, **Uygula**, **Soru Bankası** ve **AI Analiz**. Üst menüden seçilen ekran dışında kalan bölümler gizlenir; böylece uzun ve karışık bir sayfa akışı oluşmaz.
 
 ## Öğrenme modeli
 
@@ -23,8 +25,9 @@ Bu sıra, cümlecik türlerini yalnızca bağlaç listeleriyle ezberletmek yerin
 - Başlangıç, sınav ve tüm düzeyler seçenekleri
 - Yanlış sorular için otomatik tekrar kuyruğu
 - Bölüm bazında başarı göstergeleri
+- Beş ana ekran arasında masaüstü ve mobil uyumlu bölüm geçişi
 - İlerlemeyi yalnızca tarayıcıdaki `localStorage` alanında saklama
-- Harici API, kullanıcı hesabı veya derleme adımı gerektirmeme
+- Kullanıcı hesabı veya derleme adımı gerektirmeme
 - Mobil uyum, klavye odağı, azaltılmış hareket ve yüksek karşıtlık desteği
 
 ## Gemini cümle analizi

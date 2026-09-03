@@ -983,7 +983,7 @@
       button.textContent="Cümle çözümleniyor…";
       output.innerHTML='<div class="ai-status">Yüklemler ve cümlecik sınırları inceleniyor…</div>';
       const controller=new AbortController();
-      const timeout=setTimeout(()=>controller.abort(),25_000);
+      const timeout=setTimeout(()=>controller.abort(),38_000);
 
       try{
         const request=await fetch("/.netlify/functions/analyze-sentence",{
@@ -993,7 +993,7 @@
           signal:controller.signal
         });
         const data=await request.json().catch(()=>({}));
-        if(!request.ok) throw new Error(data.error || "Analiz isteği başarısız oldu.");
+        if(!request.ok) throw new Error(`${data.error || "Analiz isteği başarısız oldu."}${data.code ? ` (${data.code})` : ""}`);
         if(!data.analysis) throw new Error("Analiz yanıtı eksik geldi.");
         renderAnalysis(data.analysis);
       }catch(error){

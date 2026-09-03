@@ -41,9 +41,21 @@ Netlify'da:
 3. Kapsamı **All scopes** veya en az **Functions** olarak ayarlayın.
 4. Anahtarı kaydedin ve **Deploys → Trigger deploy → Deploy site** ile yeniden dağıtım başlatın.
 
-İsteğe bağlı olarak `GEMINI_MODEL` değişkeniyle model adı değiştirilebilir. Varsayılan değer `gemini-2.5-flash`tır.
+İsteğe bağlı olarak `GEMINI_MODEL` değişkeniyle model adı değiştirilebilir. Varsayılan değer `gemini-3.8-flash`tır. Bu model için düşük düşünme düzeyi kullanılır; kısa gramer çözümlemelerinde gecikme ve maliyet böylece sınırlanır.
 
 Gerçek anahtarı `index.html`, `.env.example`, GitHub dosyaları veya tarayıcı JavaScript'i içine yazmayın. Netlify ortam değişkeni `VITE_` öneki almamalıdır.
+
+### AI hata mesajları
+
+AI analizi artık Gemini hatalarını tek bir genel `502` mesajına dönüştürmez. Kullanıcı ekranında güvenli ve doğrudan bir neden gösterilir:
+
+- `GEMINI_KEY_ERROR`: Anahtar geçersizdir veya gerekli izne sahip değildir.
+- `GEMINI_QUOTA_ERROR`: Günlük kota, hız sınırı veya harcama sınırı dolmuştur.
+- `GEMINI_MODEL_ERROR`: `GEMINI_MODEL` değeri geçersizdir.
+- `GEMINI_REQUEST_ERROR`: Model, yapılandırılmış çıktı ayarını kabul etmemiştir.
+- `GEMINI_TEMPORARY_ERROR` / `GEMINI_TIMEOUT`: Geçici Gemini veya bağlantı sorunudur.
+
+Fonksiyon geçici `429` ve `5xx` hatalarında bir kez yeniden dener. Gemini geçici olarak yanıt vermezse `gemini-3.5-flash-lite` yedeğini kullanmayı dener. Geçersiz model adı otomatik olarak gizlenmez; kullanıcıya `GEMINI_MODEL_ERROR` gösterilir. Netlify ortam değişkenini ekledikten ya da değiştirdikten sonra mutlaka yeni bir deploy başlatın.
 
 ## Çalıştırma
 
